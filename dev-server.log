@@ -1,0 +1,175 @@
+
+> self-checkout-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://169.254.80.48:3000
+- Environments: .env.local
+✓ Ready in 954ms
+Creating turbopack project { dir: 'D:\\self-checkout-app', testMode: true }
+
+○ Compiling / ...
+ GET / 200 in 8.1s (next.js: 7.5s, application-code: 651ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" className="geist_db84...">
+                          <body
+-                           data-smart-converter-loaded="true"
+                          >
+                  ...
+ 
+Downloading MongoDB "8.2.1": 0% (0mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 1% (7.6mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 1.8% (14.2mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 2.7% (20.9mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 3% (23.2mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 3.5% (27mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 3.8% (29.6mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 4.2% (33mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 4.6% (35.5mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 5% (38.5mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 5.2% (40.8mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 5.7% (44.1mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 6% (46.5mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 6.5% (50.6mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 6.9% (53.5mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 7.2% (55.7mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 7.4% (57.9mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 7.8% (61mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 8.2% (63.8mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 8.7% (67.5mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 9% (69.9mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 9.5% (73.8mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 9.8% (76mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 10.2% (79.3mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 10.5% (82mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 10.9% (85.2mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 11.3% (87.6mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 11.7% (91.1mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 12% (93.7mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 12.6% (97.7mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 12.9% (100.2mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 13.4% (104mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 13.8% (107.7mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 14.4% (112.2mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 14.8% (115.3mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 15.5% (120.7mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 16.1% (125.1mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 16.7% (130.2mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 17.2% (133.8mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 17.9% (138.9mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 18.4% (143.1mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 19% (147.7mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 19.5% (151.7mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 20.1% (156.7mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 20.8% (161.5mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 21.2% (164.8mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 21.7% (169.1mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 22.3% (173.9mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 22.9% (178mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 23.5% (182.7mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 24% (186.6mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 24.5% (190.8mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 25% (194.4mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 25.6% (198.8mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 26.3% (204.4mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 27.3% (212.7mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 28.4% (221.1mb / 778.2mb)[0G
+Downloading MongoDB "8.2.1": 28.9% (225.1mb / 778.2mb)[0G
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ Error: Download failed for url "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.2.1.zip", Details:
+ENOSPC: no space left on device, write
+    at ignore-listed frames {
+  url: 'https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.2.1.zip',
+  msg: 'ENOSPC: no space left on device, write',
+  code: 'ENOSPC',
+  maxRetries: 3,
+  attempts: 1
+}
+ POST /api/seed 500 in 119s (next.js: 2.5s, application-code: 117s)
+Downloading MongoDB "8.2.1": 0% (0mb / 550.9mb)[0G
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ Error: Download failed for url "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.2.1.zip", Details:
+ENOSPC: no space left on device, write
+    at ignore-listed frames {
+  url: 'https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.2.1.zip',
+  msg: 'ENOSPC: no space left on device, write',
+  code: 'ENOSPC',
+  maxRetries: 3,
+  attempts: 1
+}
+ POST /api/auth/request-otp 400 in 27.6s (next.js: 1019ms, application-code: 26.5s)
+✓ Compiled in 5.7s
+ GET / 200 in 622ms (next.js: 291ms, application-code: 331ms)
+ GET / 200 in 53ms (next.js: 8ms, application-code: 45ms)
+ GET / 200 in 49ms (next.js: 5ms, application-code: 45ms)
+ GET / 200 in 79ms (next.js: 11ms, application-code: 68ms)
+ GET / 200 in 56ms (next.js: 6ms, application-code: 50ms)
+ GET / 200 in 117ms (next.js: 7ms, application-code: 111ms)
+ GET / 200 in 68ms (next.js: 21ms, application-code: 48ms)
+ GET / 200 in 46ms (next.js: 7ms, application-code: 39ms)
+ GET / 200 in 114ms (next.js: 11ms, application-code: 104ms)
+ GET / 200 in 56ms (next.js: 4ms, application-code: 52ms)
+ GET / 200 in 52ms (next.js: 4ms, application-code: 48ms)
+ GET / 200 in 54ms (next.js: 5ms, application-code: 49ms)
+ GET / 200 in 42ms (next.js: 5ms, application-code: 37ms)
+ GET / 200 in 42ms (next.js: 7ms, application-code: 35ms)
+ GET / 200 in 52ms (next.js: 4ms, application-code: 48ms)
+ GET / 200 in 149ms (next.js: 7ms, application-code: 142ms)
+ GET / 200 in 90ms (next.js: 4ms, application-code: 86ms)
+ GET / 200 in 515ms (next.js: 16ms, application-code: 499ms)
+ GET / 200 in 506ms (next.js: 119ms, application-code: 388ms)
+ GET / 200 in 509ms (next.js: 65ms, application-code: 443ms)
+ GET / 200 in 514ms (next.js: 194ms, application-code: 320ms)
+ GET / 200 in 348ms (next.js: 96ms, application-code: 252ms)
+ GET / 200 in 266ms (next.js: 136ms, application-code: 130ms)
+ GET / 200 in 62ms (next.js: 4ms, application-code: 59ms)
+ GET / 200 in 116ms (next.js: 65ms, application-code: 52ms)
+ GET / 200 in 184ms (next.js: 68ms, application-code: 115ms)
+ GET / 200 in 297ms (next.js: 10ms, application-code: 287ms)
+ GET / 200 in 234ms (next.js: 20ms, application-code: 214ms)
+ GET / 200 in 233ms (next.js: 117ms, application-code: 117ms)
+ GET / 200 in 235ms (next.js: 70ms, application-code: 165ms)
+ GET / 200 in 234ms (next.js: 170ms, application-code: 64ms)
+ GET / 200 in 380ms (next.js: 60ms, application-code: 320ms)
+ GET / 200 in 384ms (next.js: 111ms, application-code: 273ms)
+ GET / 200 in 374ms (next.js: 152ms, application-code: 222ms)
+ GET / 200 in 409ms (next.js: 238ms, application-code: 171ms)
+ GET / 200 in 394ms (next.js: 324ms, application-code: 70ms)
+ GET / 200 in 393ms (next.js: 263ms, application-code: 130ms)
+ GET / 200 in 280ms (next.js: 27ms, application-code: 253ms)
+ GET / 200 in 280ms (next.js: 78ms, application-code: 202ms)
+ GET / 200 in 280ms (next.js: 148ms, application-code: 132ms)
+ GET / 200 in 267ms (next.js: 186ms, application-code: 82ms)
+memory allocation of 16777216 bytes failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[?25h
