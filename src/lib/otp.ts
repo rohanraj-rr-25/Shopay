@@ -84,7 +84,7 @@ export async function createOrRefreshOtp(params: {
       windowStartedAt: shouldResetWindow ? now : existing?.windowStartedAt ?? now,
       lastRequestedAt: now,
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 }
 
@@ -116,6 +116,9 @@ export async function sendOtpEmail(email: string, code: string) {
           rejectUnauthorized: false,
         }
       : undefined,
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 10000,
   });
 
   await transporter.sendMail({

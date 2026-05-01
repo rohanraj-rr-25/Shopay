@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     const user = await User.findOneAndUpdate(
       { email },
       { $set: { email, name, role: resolvedRole } },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: "after" }
     ).lean();
 
     if (!user) {
