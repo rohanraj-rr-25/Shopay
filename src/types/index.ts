@@ -11,6 +11,7 @@ export type ProductView = {
   _id: string;
   name: string;
   code: string;
+  barcode?: string;
   price: number;
   stock: number;
   category: string;

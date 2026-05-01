@@ -315,3 +315,31 @@ a {
     padding-bottom: calc(16px + env(safe-area-inset-bottom));
   }
 }
+
+/* ===== Razorpay checkout polish ===== */
+.razorpay-container {
+  background: rgba(10, 14, 23, 0.82) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.razorpay-container iframe {
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55) !important;
+  max-height: min(760px, calc(100vh - 32px)) !important;
+}
+
+@media (min-width: 640px) {
+  .razorpay-container iframe {
+    max-width: 430px !important;
+    width: 430px !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .razorpay-container iframe {
+    border-radius: 14px 14px 0 0 !important;
+    max-height: calc(100vh - 16px) !important;
+  }
+}

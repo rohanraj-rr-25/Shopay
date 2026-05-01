@@ -3,6 +3,7 @@ import { apiError, apiSuccess, handleRouteError } from "@/lib/api";
 import { requireRole } from "@/lib/authz";
 import { connectToDatabase } from "@/lib/db";
 import { Product } from "@/models/Product";
+import { generateEan13 } from "@/lib/barcode";
 
 const updateProductSchema = z.object({
   _id: z.string(),
@@ -105,7 +106,20 @@ export async function PUT(request: Request) {
       });
     }
 
-    const product = await Product.create(body);
+    // Auto-generate a unique EAN-13 barcode (in-store 2xx prefix range)
+    let barcode: string;
+    let attempts = 0;
+    do {
+      barcode = generateEan13();
+      const collision = await Product.findOne({ barcode }).lean();
+      if (!collision) break;
+      attempts++;
+      if (attempts > 20) {
+        throw new Error("Could not generate a unique barcode. Please try again.");
+      }
+    } while (true);
+
+    const product = await Product.create({ ...body, barcode });
 
     return apiSuccess({ product: product.toObject(), message: "Product created successfully." }, 201);
   } catch (error) {

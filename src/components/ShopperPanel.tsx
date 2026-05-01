@@ -19,7 +19,6 @@ import RemoveRoundedIcon from "@mui/icons-material/RemoveRounded";
 import QrCodeScannerRoundedIcon from "@mui/icons-material/QrCodeScannerRounded";
 import PaymentsRoundedIcon from "@mui/icons-material/PaymentsRounded";
 import ShoppingCartCheckoutRoundedIcon from "@mui/icons-material/ShoppingCartCheckoutRounded";
-import ReceiptLongRoundedIcon from "@mui/icons-material/ReceiptLongRounded";
 import LocalOfferRoundedIcon from "@mui/icons-material/LocalOfferRounded";
 import CameraAltRoundedIcon from "@mui/icons-material/CameraAltRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
@@ -32,8 +31,8 @@ import { parseApiResponse } from "@/lib/api";
 import type { CartItem, OrderView, ProductView, SessionUser } from "@/types";
 
 type ShopperPanelProps = { user: SessionUser };
+type PaymentProvider = "unconfigured" | "razorpay";
 
-const DEMO_SKUS = ["SKU-APPLE", "SKU-MILK", "SKU-BREAD", "SKU-COFFEE", "SKU-CHOC", "SKU-WATER"];
 
 declare global {
   interface Window {
@@ -50,13 +49,15 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
   const [loading, setLoading] = useState(false);
   const [isScanning, setIsScanning] = useState(false);
   const [successVisible, setSuccessVisible] = useState(false);
+  const [inventoryProducts, setInventoryProducts] = useState<ProductView[]>([]);
+  const [paymentProvider, setPaymentProvider] = useState<PaymentProvider>("unconfigured");
+  const [razorpayKeyId, setRazorpayKeyId] = useState<string | null>(null);
   const codeInputRef = useRef<HTMLInputElement>(null);
 
   const total = useMemo(() => cart.reduce((sum, item) => sum + item.price * item.quantity, 0), [cart]);
   const itemCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
 
-  // Detect payment mode from env
-  const isRazorpay = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID !== undefined && process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID !== "";
+  const isRazorpay = paymentProvider === "razorpay" && Boolean(razorpayKeyId);
 
   // Load Razorpay script
   useEffect(() => {
@@ -67,6 +68,38 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
     document.body.appendChild(script);
     return () => { document.body.removeChild(script); };
   }, [isRazorpay]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/payments/config")
+      .then((res) => res.json())
+      .then((config: { provider?: PaymentProvider; razorpayKeyId?: string | null }) => {
+        if (!active) return;
+        setPaymentProvider(config?.provider === "razorpay" ? "razorpay" : "unconfigured");
+        setRazorpayKeyId(config?.razorpayKeyId ?? null);
+      })
+      .catch(() => {
+        if (!active) return;
+        setPaymentProvider("unconfigured");
+        setRazorpayKeyId(null);
+      });
+    return () => { active = false; };
+  }, []);
+
+  // Fetch live inventory for quick-add chips
+  useEffect(() => {
+    let active = true;
+    fetch("/api/products")
+      .then((res) => res.json())
+      .then((data: { products?: ProductView[] }) => {
+        if (active && Array.isArray(data.products)) {
+          // Only show in-stock items
+          setInventoryProducts(data.products.filter((p) => p.stock > 0));
+        }
+      })
+      .catch(() => { /* silently ignore — chips are non-critical */ });
+    return () => { active = false; };
+  }, []);
 
   const executeAddProduct = async (productCode: string) => {
     setError(null);
@@ -121,32 +154,6 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
     });
   };
 
-  const checkoutMock = async () => {
-    setLoading(true);
-    setError(null);
-    setMessage(null);
-    try {
-      const data = await parseApiResponse<{ order: OrderView }>(
-        await fetch("/api/orders", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            paymentMethod: "Mock",
-            items: cart.map((item) => ({ productId: item._id, code: item.code, name: item.name, price: item.price, quantity: item.quantity })),
-          }),
-        })
-      );
-      setReceipt(data.order);
-      setCart([]);
-      setMessage("Payment captured and exit QR generated.");
-      setSuccessVisible(true);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Checkout failed.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const checkoutRazorpay = async () => {
     if (!window.Razorpay) { setError("Payment system is loading. Please try again."); return; }
     setLoading(true);
@@ -169,8 +176,18 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
           name: "Shopay",
           description: `${itemCount} item${itemCount !== 1 ? "s" : ""}`,
           prefill: { name: user.name, email: user.email },
-          theme: { color: "#14b8a6" },
-          modal: { ondismiss: () => reject(new Error("Payment cancelled.")) },
+          method: { card: true, upi: true, netbanking: true, wallet: true },
+          readonly: { email: true },
+          retry: { enabled: true, max_count: 2 },
+          theme: {
+            color: "#14b8a6",
+            backdrop_color: "rgba(10, 14, 23, 0.82)",
+          },
+          modal: {
+            backdropclose: true,
+            escape: true,
+            ondismiss: () => reject(new Error("Payment cancelled.")),
+          },
           handler: async (response: Record<string, unknown>) => {
             try {
               const verified = await parseApiResponse<{ order: OrderView }>(
@@ -210,7 +227,11 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
 
   const checkout = () => {
     if (cart.length === 0) { setError("Add at least one item before checkout."); return; }
-    void (isRazorpay ? checkoutRazorpay() : checkoutMock());
+    if (isRazorpay) {
+      void checkoutRazorpay();
+      return;
+    }
+    setError("Razorpay is not configured. Add Razorpay test API keys before checkout.");
   };
 
   return (
@@ -273,15 +294,15 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
           {/* Demo hint */}
           <Box sx={{ px: 3, py: 2.5, textAlign: "center" }}>
             <Typography sx={{ color: "rgba(255,255,255,0.5)", fontSize: "0.82rem" }}>
-              Or tap a demo SKU below to add it instantly:
+              Or tap an item below to add it instantly:
             </Typography>
             <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", justifyContent: "center", mt: 1.5 }}>
-              {DEMO_SKUS.map((sku) => (
+              {inventoryProducts.slice(0, 8).map((product) => (
                 <Chip
-                  key={sku}
-                  label={sku}
+                  key={product.code}
+                  label={product.name}
                   size="small"
-                  onClick={() => { setIsScanning(false); void executeAddProduct(sku); }}
+                  onClick={() => { setIsScanning(false); void executeAddProduct(product.code); }}
                   sx={{ cursor: "pointer", fontSize: "0.72rem", color: "#5eead4", borderColor: "rgba(20,184,166,0.4)", backgroundColor: "rgba(20,184,166,0.1)" }}
                   variant="outlined"
                 />
@@ -421,23 +442,29 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
                   </Button>
                 </Box>
 
-                {/* Quick SKU chips */}
+                {/* Quick-add chips — live inventory */}
                 <Box sx={{ display: "flex", gap: 0.75, flexWrap: "wrap" }}>
-                  {DEMO_SKUS.map((sku) => (
-                    <Chip
-                      key={sku}
-                      label={sku}
-                      onClick={() => void executeAddProduct(sku)}
-                      variant="outlined"
-                      size="small"
-                      icon={<LocalOfferRoundedIcon sx={{ fontSize: 13 }} />}
-                      sx={{
-                        fontSize: "0.7rem", cursor: "pointer",
-                        transition: "all 0.15s ease",
-                        "&:hover": { borderColor: "#14b8a6", backgroundColor: "rgba(20,184,166,0.08)" },
-                      }}
-                    />
-                  ))}
+                  {inventoryProducts.length === 0 ? (
+                    <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.75rem", fontStyle: "italic" }}>
+                      No products in inventory yet.
+                    </Typography>
+                  ) : (
+                    inventoryProducts.map((product) => (
+                      <Chip
+                        key={product.code}
+                        label={product.name}
+                        onClick={() => void executeAddProduct(product.code)}
+                        variant="outlined"
+                        size="small"
+                        icon={<LocalOfferRoundedIcon sx={{ fontSize: 13 }} />}
+                        sx={{
+                          fontSize: "0.7rem", cursor: "pointer",
+                          transition: "all 0.15s ease",
+                          "&:hover": { borderColor: "#14b8a6", backgroundColor: "rgba(20,184,166,0.08)" },
+                        }}
+                      />
+                    ))
+                  )}
                 </Box>
 
                 {message && <Alert severity="success">{message}</Alert>}
@@ -578,7 +605,7 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
                 flexShrink: 0,
               }}
             >
-              {loading ? "Processing…" : isRazorpay ? "Pay with Razorpay" : "Pay Now"}
+              {loading ? "Processing..." : isRazorpay ? "Pay with Razorpay" : "Pay Now"}
             </Button>
           </Box>
         </Box>

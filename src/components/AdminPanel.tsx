@@ -33,6 +33,8 @@ import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
 import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
+import LocalPrintshopRoundedIcon from "@mui/icons-material/LocalPrintshopRounded";
+import BarcodeIcon from "@mui/icons-material/QrCode2Rounded";
 
 import { parseApiResponse } from "@/lib/api";
 import type { ProductView, SessionUser } from "@/types";
@@ -120,6 +122,11 @@ export function AdminPanel({ user }: AdminPanelProps) {
   // Delete state
   const [deleteTarget, setDeleteTarget] = useState<ProductView | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
+
+  // Barcode print state
+  const [barcodePrintTarget, setBarcodePrintTarget] = useState<ProductView | null>(null);
+  const [barcodeImgSrc, setBarcodeImgSrc] = useState<string | null>(null);
+  const [barcodeImgLoading, setBarcodeImgLoading] = useState(false);
 
   const lowStockCodes = useMemo(
     () => new Set(products.filter((product) => product.stock < 10).map((product) => product.code)),
@@ -383,6 +390,80 @@ export function AdminPanel({ user }: AdminPanelProps) {
     } finally {
       setDeleteLoading(false);
     }
+  };
+
+  const openBarcodeDialog = async (product: ProductView) => {
+    setBarcodePrintTarget(product);
+    setBarcodeImgSrc(null);
+    if (!product.barcode) return;
+    setBarcodeImgLoading(true);
+    try {
+      const res = await fetch(`/api/admin/barcodes/${encodeURIComponent(product.code)}`);
+      if (res.ok) {
+        const blob = await res.blob();
+        setBarcodeImgSrc(URL.createObjectURL(blob));
+      }
+    } finally {
+      setBarcodeImgLoading(false);
+    }
+  };
+
+  const handlePrintLabel = () => {
+    if (!barcodePrintTarget || !barcodeImgSrc) return;
+    const win = window.open("", "_blank", "width=400,height=300");
+    if (!win) return;
+    win.document.write(`
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <title>Barcode Label – ${barcodePrintTarget.name}</title>
+          <style>
+            @page { size: 60mm 40mm; margin: 0; }
+            body {
+              font-family: Arial, sans-serif;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              width: 60mm;
+              height: 40mm;
+              margin: 0;
+              padding: 2mm;
+              box-sizing: border-box;
+            }
+            .product-name {
+              font-size: 7pt;
+              font-weight: 700;
+              text-align: center;
+              margin-bottom: 1mm;
+              max-width: 56mm;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+            img { max-width: 54mm; display: block; }
+            .price {
+              font-size: 8pt;
+              font-weight: 700;
+              margin-top: 1mm;
+            }
+            .ean {
+              font-size: 5.5pt;
+              color: #555;
+              letter-spacing: 0.5px;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="product-name">${barcodePrintTarget.name}</div>
+          <img src="${barcodeImgSrc}" />
+          <div class="price">Rs. ${barcodePrintTarget.price.toFixed(2)}</div>
+          <div class="ean">${barcodePrintTarget.barcode ?? ""}</div>
+          <script>window.onload = () => { window.print(); window.close(); }<\/script>
+        </body>
+      </html>
+    `);
+    win.document.close();
   };
 
   return (
@@ -765,6 +846,18 @@ export function AdminPanel({ user }: AdminPanelProps) {
                             >
                               Save
                             </Button>
+                            <Tooltip title={product.barcode ? "Print barcode label" : "No barcode — re-add product to generate one"}>
+                              <span>
+                                <IconButton
+                                  size="small"
+                                  onClick={() => openBarcodeDialog(product)}
+                                  disabled={!product.barcode}
+                                  sx={{ color: "#5eead4", "&.Mui-disabled": { opacity: 0.3 } }}
+                                >
+                                  <LocalPrintshopRoundedIcon sx={{ fontSize: 18 }} />
+                                </IconButton>
+                              </span>
+                            </Tooltip>
                             <Tooltip title="Edit all fields">
                               <IconButton size="small" onClick={() => startEditing(product)} sx={{ color: "#c4b5fd" }}>
                                 <EditRoundedIcon sx={{ fontSize: 18 }} />
@@ -807,6 +900,113 @@ export function AdminPanel({ user }: AdminPanelProps) {
             sx={{ background: "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)", "&:hover": { background: "linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)" } }}
           >
             {deleteLoading ? "Deleting…" : "Delete"}
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Barcode label preview dialog */}
+      <Dialog
+        open={Boolean(barcodePrintTarget)}
+        onClose={() => {
+          setBarcodePrintTarget(null);
+          setBarcodeImgSrc(null);
+        }}
+        maxWidth="xs"
+        fullWidth
+        slotProps={{ paper: { sx: { background: "#1e293b", borderRadius: "20px", border: "1px solid rgba(94,234,212,0.15)", overflow: "visible" } } }}
+      >
+        <DialogTitle sx={{ color: "#f1f5f9", display: "flex", alignItems: "center", gap: 1 }}>
+          <BarcodeIcon sx={{ color: "#5eead4", fontSize: 22 }} />
+          Barcode Label
+        </DialogTitle>
+        <DialogContent>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 2,
+              py: 2,
+            }}
+          >
+            {/* Label preview card */}
+            <Box
+              sx={{
+                background: "#fff",
+                borderRadius: "12px",
+                p: 2.5,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: 0.5,
+                width: "100%",
+                maxWidth: 280,
+                boxShadow: "0 4px 24px rgba(0,0,0,0.3)",
+              }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: "Arial, sans-serif",
+                  fontWeight: 700,
+                  fontSize: "0.85rem",
+                  color: "#111",
+                  textAlign: "center",
+                  mb: 0.5,
+                }}
+              >
+                {barcodePrintTarget?.name}
+              </Typography>
+
+              {barcodeImgLoading ? (
+                <Box sx={{ py: 3, color: "#64748b", fontSize: "0.8rem" }}>Generating barcode…</Box>
+              ) : barcodeImgSrc ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={barcodeImgSrc}
+                  alt={`EAN-13 barcode for ${barcodePrintTarget?.name}`}
+                  style={{ maxWidth: "100%", display: "block" }}
+                />
+              ) : (
+                <Box sx={{ py: 3, color: "#ef4444", fontSize: "0.8rem" }}>No barcode available.</Box>
+              )}
+
+              <Typography sx={{ fontFamily: "Arial, sans-serif", fontWeight: 700, fontSize: "0.95rem", color: "#111" }}>
+                Rs. {barcodePrintTarget?.price.toFixed(2)}
+              </Typography>
+              <Typography sx={{ fontFamily: "monospace", fontSize: "0.65rem", color: "#555", letterSpacing: "0.5px" }}>
+                {barcodePrintTarget?.barcode}
+              </Typography>
+            </Box>
+
+            <Typography variant="body2" sx={{ color: "#64748b", textAlign: "center", fontSize: "0.75rem" }}>
+              Print this label and stick it on the shelf. Shoppers scan it to add items to their cart.
+            </Typography>
+          </Box>
+        </DialogContent>
+        <DialogActions sx={{ p: 2.5, gap: 1 }}>
+          <Button
+            onClick={() => {
+              setBarcodePrintTarget(null);
+              setBarcodeImgSrc(null);
+            }}
+            sx={{ color: "text.secondary" }}
+          >
+            Close
+          </Button>
+          <Button
+            variant="contained"
+            disabled={!barcodeImgSrc}
+            startIcon={<LocalPrintshopRoundedIcon />}
+            onClick={handlePrintLabel}
+            sx={{
+              background: "linear-gradient(135deg, #5eead4 0%, #14b8a6 100%)",
+              color: "#0f172a",
+              fontWeight: 700,
+              "&:hover": { background: "linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%)" },
+              "&.Mui-disabled": { opacity: 0.4 },
+            }}
+          >
+            Print Label
           </Button>
         </DialogActions>
       </Dialog>

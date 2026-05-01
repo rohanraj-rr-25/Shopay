@@ -1,28 +1,14 @@
 import Razorpay from "razorpay";
 import crypto from "node:crypto";
 
-import { apiError } from "@/lib/api";
-import { env, isProduction } from "@/lib/env";
+import { env } from "@/lib/env";
 
-export function assertPaymentModeAvailable() {
-  if (env.PAYMENT_MODE === "mock" && isProduction && env.ALLOW_MOCK_PAYMENTS !== "true") {
-    return apiError({
-      code: "FORBIDDEN",
-      message:
-        "Mock payments are disabled in production. Configure a real payment provider before going live.",
-      status: 503,
-    });
-  }
+export function isRazorpayConfigured() {
+  return Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET);
+}
 
-  if (env.PAYMENT_MODE === "razorpay" && (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET)) {
-    return apiError({
-      code: "SERVER_ERROR",
-      message: "Razorpay is not configured. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET to your environment.",
-      status: 503,
-    });
-  }
-
-  return null;
+export function shouldUseRazorpay() {
+  return isRazorpayConfigured();
 }
 
 export function getRazorpayInstance() {
