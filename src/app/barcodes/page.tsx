@@ -18,7 +18,7 @@ export default function BarcodesPage() {
 
       <Grid container spacing={4}>
         {skus.map((sku) => (
-          <Grid item xs={12} sm={6} md={4} key={sku}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={sku}>
             <Card sx={{ display: "flex", flexDirection: "column", alignItems: "center", py: 4 }}>
               <CardContent>
                 <Barcode value={sku} width={2} height={60} displayValue={true} />

@@ -20,6 +20,8 @@ const OrderSchema = new Schema(
     total: { type: Number, required: true },
     paymentMethod: { type: String, required: true },
     paymentStatus: { type: String, required: true, default: "paid" },
+    razorpayOrderId: { type: String, default: null },
+    razorpayPaymentId: { type: String, default: null },
     exitToken: { type: String, required: true, unique: true, index: true },
     exitStatus: {
       type: String,

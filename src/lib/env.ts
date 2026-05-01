@@ -21,8 +21,11 @@ const envSchema = z.object({
   OTP_MAX_REQUESTS_PER_WINDOW: z.coerce.number().int().positive().default(5),
   OTP_REQUEST_WINDOW_MINUTES: z.coerce.number().int().positive().default(15),
   OTP_MAX_VERIFY_ATTEMPTS: z.coerce.number().int().positive().default(5),
-  PAYMENT_MODE: z.enum(["mock"]).default("mock"),
+  PAYMENT_MODE: z.enum(["mock", "razorpay"]).default("mock"),
   ALLOW_MOCK_PAYMENTS: z.enum(["true", "false"]).default("false"),
+  RAZORPAY_KEY_ID: z.string().optional(),
+  RAZORPAY_KEY_SECRET: z.string().optional(),
+  NEXT_PUBLIC_RAZORPAY_KEY_ID: z.string().optional(),
   SEED_SECRET: z.string().optional(),
 });
 

@@ -27,10 +27,13 @@ export type OrderView = {
   customerName: string;
   customerEmail: string;
   total: number;
+  paymentMethod: string;
   createdAt: string;
   exitToken: string;
   exitVerifiedAt?: string | null;
   exitStatus: "active" | "verified";
+  razorpayOrderId?: string | null;
+  razorpayPaymentId?: string | null;
   items: Array<{
     productId: string;
     code: string;

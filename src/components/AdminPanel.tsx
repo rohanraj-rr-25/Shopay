@@ -790,7 +790,7 @@ export function AdminPanel({ user }: AdminPanelProps) {
       <Dialog
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
-        PaperProps={{ sx: { background: "#1e293b", borderRadius: "16px", border: "1px solid rgba(148,163,184,0.1)" } }}
+        slotProps={{ paper: { sx: { background: "#1e293b", borderRadius: "16px", border: "1px solid rgba(148,163,184,0.1)" } } }}
       >
         <DialogTitle sx={{ color: "#f1f5f9" }}>Delete Product</DialogTitle>
         <DialogContent>

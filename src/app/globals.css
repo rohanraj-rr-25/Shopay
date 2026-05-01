@@ -109,6 +109,23 @@ a {
   100% { background-position: 0% 50%; }
 }
 
+@keyframes scanLine {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0.4; }
+}
+
+@keyframes checkmarkDraw {
+  0% { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes statusFlash {
+  0% { opacity: 0; transform: scale(0.95); }
+  10% { opacity: 1; transform: scale(1); }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 /* ===== Utility classes ===== */
 
 .animate-fade-in-up {
@@ -267,4 +284,34 @@ a {
 ::selection {
   background: rgba(20, 184, 166, 0.3);
   color: #f1f5f9;
+}
+
+/* ===== Scan line ===== */
+.scan-line-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, rgba(20, 184, 166, 0.8) 20%, #5eead4 50%, rgba(20, 184, 166, 0.8) 80%, transparent 100%);
+  box-shadow: 0 0 16px 4px rgba(20, 184, 166, 0.5);
+  animation: scanLine 2s linear infinite;
+  top: 0;
+}
+
+/* ===== Status flash overlay ===== */
+.status-flash {
+  animation: statusFlash 3s ease forwards;
+}
+
+/* ===== Sticky checkout bar safe area ===== */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .sticky-checkout-bar {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
 }
