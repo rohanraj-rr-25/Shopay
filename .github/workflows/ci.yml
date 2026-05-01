@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Type-check · Lint · Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # ── TypeScript ────────────────────────────────────────────────────────────
+      - name: Type-check
+        run: npm run typecheck
+
+      # ── ESLint ────────────────────────────────────────────────────────────────
+      - name: Lint
+        run: npm run lint
+
+      # ── Next.js build ────────────────────────────────────────────────────────
+      # Dummy env vars so the build doesn't crash on missing secrets.
+      # Real values live in Vercel — never commit them here.
+      - name: Build
+        run: npm run build
+        env:
+          NEXTAUTH_URL: http://localhost:3000
+          NEXTAUTH_SECRET: ci-dummy-secret-not-used-in-prod
+          MONGODB_URI: mongodb://localhost:27017/shopay-ci
+          GOOGLE_CLIENT_ID: ci-dummy
+          GOOGLE_CLIENT_SECRET: ci-dummy
+          RAZORPAY_KEY_ID: ci-dummy
+          RAZORPAY_KEY_SECRET: ci-dummy
+          EMAIL_SERVER_USER: ci@example.com
+          EMAIL_SERVER_PASSWORD: ci-dummy
+          EMAIL_FROM: ci@example.com
+          NEXT_PUBLIC_RAZORPAY_KEY_ID: ci-dummy
