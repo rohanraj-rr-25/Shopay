@@ -42,15 +42,15 @@ export function ShopperOrdersPanel({ user: _user }: Props) {
         <Box
           sx={{
             display: "flex", alignItems: "center", justifyContent: "center",
-            width: 44, height: 44, borderRadius: "14px",
-            background: "rgba(20, 184, 166, 0.1)", border: "1px solid rgba(20, 184, 166, 0.2)",
+            width: 44, height: 44, borderRadius: "8px",
+            bgcolor: "#000000", color: "#ffffff",
           }}
         >
-          <ShoppingBagRoundedIcon sx={{ fontSize: 22, color: "#5eead4" }} />
+          <ShoppingBagRoundedIcon sx={{ fontSize: 22, color: "#ffffff" }} />
         </Box>
         <Box>
-          <Typography variant="h4">My Orders</Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="h4" sx={{ fontWeight: 800 }}>My Orders</Typography>
+          <Typography variant="body2" sx={{ color: "rgba(0,0,0,0.7)", fontWeight: 500 }}>
             Your complete purchase history, most recent first.
           </Typography>
         </Box>
@@ -59,13 +59,13 @@ export function ShopperOrdersPanel({ user: _user }: Props) {
       {error && <Alert severity="error">{error}</Alert>}
 
       {loading ? (
-        <Typography color="text.secondary" sx={{ textAlign: "center", py: 6 }}>Loading your orders…</Typography>
+        <Typography color="text.secondary" sx={{ textAlign: "center", py: 6, fontWeight: 600 }}>Loading your orders…</Typography>
       ) : orders.length === 0 ? (
         <Alert severity="info">You haven&apos;t placed any orders yet. Start shopping!</Alert>
       ) : (
         <Stack spacing={2}>
           {orders.map((order) => (
-            <Card key={order._id} className="animate-fade-in-up">
+            <Card key={order._id} className="animate-fade-in-up" sx={{ border: "2px solid #000000", boxShadow: "4px 4px 0px #000000", borderRadius: "10px" }}>
               <CardContent sx={{ p: { xs: 2.5, md: 3 } }}>
                 <Stack spacing={2}>
                   {/* Order header */}
@@ -74,72 +74,60 @@ export function ShopperOrdersPanel({ user: _user }: Props) {
                       <Box
                         sx={{
                           display: "flex", alignItems: "center", justifyContent: "center",
-                          width: 40, height: 40, borderRadius: "12px",
-                          background: order.exitStatus === "verified"
-                            ? "rgba(52,211,153,0.1)" : "rgba(251,191,36,0.1)",
-                          border: `1px solid ${order.exitStatus === "verified"
-                            ? "rgba(52,211,153,0.25)" : "rgba(251,191,36,0.25)"}`,
+                          width: 40, height: 40, borderRadius: "8px",
+                          bgcolor: "#000000", color: "#ffffff",
+                          border: "1.5px solid #000000",
                         }}
                       >
                         {order.exitStatus === "verified"
-                          ? <VerifiedRoundedIcon sx={{ fontSize: 20, color: "#6ee7b7" }} />
-                          : <ReceiptLongRoundedIcon sx={{ fontSize: 20, color: "#fcd34d" }} />}
+                          ? <VerifiedRoundedIcon sx={{ fontSize: 20, color: "#ffffff" }} />
+                          : <ReceiptLongRoundedIcon sx={{ fontSize: 20, color: "#ffffff" }} />}
                       </Box>
                       <Box>
-                        <Typography sx={{ fontWeight: 700, fontSize: "0.95rem", color: "#5eead4", fontFamily: "monospace" }}>
+                        <Typography sx={{ fontWeight: 900, fontSize: "1rem", color: "#000000", fontFamily: "monospace" }}>
                           {order.orderNumber}
                         </Typography>
-                        <Typography variant="body2" color="text.secondary" sx={{ fontSize: "0.75rem" }}>
+                        <Typography variant="body2" sx={{ fontSize: "0.78rem", color: "rgba(0,0,0,0.7)", fontWeight: 600 }}>
                           {new Date(order.createdAt).toLocaleString()} · {order.paymentMethod}
                         </Typography>
                       </Box>
                     </Box>
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                       <Chip
-                        icon={order.exitStatus === "verified" ? <VerifiedRoundedIcon sx={{ fontSize: 13 }} /> : undefined}
+                        icon={order.exitStatus === "verified" ? <VerifiedRoundedIcon sx={{ fontSize: 13, color: "#000000" }} /> : undefined}
                         label={order.exitStatus === "verified" ? "Completed" : "Active"}
                         size="small"
                         sx={{
-                          fontSize: "0.68rem", fontWeight: 700, height: 22,
-                          backgroundColor: order.exitStatus === "verified"
-                            ? "rgba(52,211,153,0.12)" : "rgba(251,191,36,0.12)",
-                          color: order.exitStatus === "verified" ? "#6ee7b7" : "#fcd34d",
-                          border: `1px solid ${order.exitStatus === "verified" ? "rgba(52,211,153,0.3)" : "rgba(251,191,36,0.3)"}`,
+                          fontSize: "0.72rem", fontWeight: 800, height: 24,
+                          backgroundColor: "#ffffff",
+                          color: "#000000",
+                          border: "1.5px solid #000000",
                         }}
                       />
                     </Box>
                   </Box>
 
-                  <Divider />
+                  <Divider sx={{ borderColor: "#000000", borderWidth: 1 }} />
 
                   {/* Items */}
                   <Stack spacing={0.75}>
                     {order.items.map((item) => (
                       <Box key={item.code} sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <Typography sx={{ fontSize: "0.85rem", color: "text.secondary" }}>
-                          {item.name} <span style={{ color: "#64748b" }}>× {item.quantity}</span>
+                        <Typography sx={{ fontSize: "0.85rem", color: "rgba(0,0,0,0.8)", fontWeight: 600 }}>
+                          {item.name} <span style={{ color: "rgba(0,0,0,0.5)" }}>× {item.quantity}</span>
                         </Typography>
-                        <Typography sx={{ fontSize: "0.85rem", fontWeight: 600, color: "#f1f5f9" }}>
+                        <Typography sx={{ fontSize: "0.85rem", fontWeight: 800, color: "#000000" }}>
                           Rs. {(item.price * item.quantity).toFixed(2)}
                         </Typography>
                       </Box>
                     ))}
                   </Stack>
 
-                  <Divider />
+                  <Divider sx={{ borderColor: "#000000", borderWidth: 1 }} />
 
                   <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <Typography sx={{ fontWeight: 700 }}>Total</Typography>
-                    <Typography
-                      variant="h5"
-                      sx={{
-                        fontWeight: 800,
-                        background: "linear-gradient(135deg, #5eead4, #0ea5e9)",
-                        backgroundClip: "text",
-                        WebkitBackgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                      }}
-                    >
+                    <Typography sx={{ fontWeight: 800 }}>Total</Typography>
+                    <Typography variant="h5" sx={{ fontWeight: 900, color: "#000000" }}>
                       Rs. {order.total.toFixed(2)}
                     </Typography>
                   </Box>
@@ -149,25 +137,25 @@ export function ShopperOrdersPanel({ user: _user }: Props) {
                     <Box
                       sx={{
                         display: "flex", flexDirection: "column", alignItems: "center",
-                        gap: 1.5, p: 2.5, borderRadius: "16px",
-                        background: "rgba(20,184,166,0.04)",
-                        border: "1px solid rgba(20,184,166,0.15)",
+                        gap: 1.5, p: 2.5, borderRadius: "10px",
+                        bgcolor: "#ffffff",
+                        border: "2px solid #000000",
                       }}
                     >
-                      <Typography variant="body2" sx={{ color: "#5eead4", fontWeight: 700 }}>
+                      <Typography variant="body2" sx={{ color: "#000000", fontWeight: 900 }}>
                         Exit QR — Show at Gate
                       </Typography>
-                      <Box className="qr-glow-container">
+                      <Box sx={{ p: 1.5, bgcolor: "#ffffff", border: "1.5px solid #000000", borderRadius: "8px" }}>
                         <QRCodeSVG value={order.exitToken} size={150} />
                       </Box>
-                      <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center", fontSize: "0.75rem" }}>
+                      <Typography variant="body2" sx={{ textAlign: "center", fontSize: "0.75rem", color: "rgba(0,0,0,0.7)", fontWeight: 600 }}>
                         This QR will be deactivated once scanned by the guard.
                       </Typography>
                     </Box>
                   )}
 
                   {order.exitStatus === "verified" && order.exitVerifiedAt && (
-                    <Alert severity="success" icon={<VerifiedRoundedIcon />}>
+                    <Alert severity="success" icon={<VerifiedRoundedIcon sx={{ color: "#000000" }} />}>
                       Verified at {new Date(order.exitVerifiedAt).toLocaleString()}
                     </Alert>
                   )}

@@ -33,7 +33,6 @@ import type { CartItem, OrderView, ProductView, SessionUser } from "@/types";
 type ShopperPanelProps = { user: SessionUser };
 type PaymentProvider = "unconfigured" | "razorpay";
 
-
 declare global {
   interface Window {
     Razorpay: new (options: Record<string, unknown>) => { open(): void; on(event: string, cb: (response: Record<string, unknown>) => void): void };
@@ -93,11 +92,10 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
       .then((res) => res.json())
       .then((data: { products?: ProductView[] }) => {
         if (active && Array.isArray(data.products)) {
-          // Only show in-stock items
           setInventoryProducts(data.products.filter((p) => p.stock > 0));
         }
       })
-      .catch(() => { /* silently ignore — chips are non-critical */ });
+      .catch(() => { /* ignore */ });
     return () => { active = false; };
   }, []);
 
@@ -180,8 +178,8 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
           readonly: { email: true },
           retry: { enabled: true, max_count: 2 },
           theme: {
-            color: "#14b8a6",
-            backdrop_color: "rgba(10, 14, 23, 0.82)",
+            color: "#000000",
+            backdrop_color: "rgba(0, 0, 0, 0.8)",
           },
           modal: {
             backdropclose: true,
@@ -241,18 +239,18 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
         <Box
           sx={{
             position: "fixed", inset: 0, zIndex: 200,
-            background: "rgba(0,0,0,0.95)",
+            bgcolor: "#000000",
             display: "flex", flexDirection: "column",
           }}
         >
           {/* Scanner header */}
-          <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 3, py: 2, zIndex: 10 }}>
-            <Typography sx={{ fontWeight: 700, fontSize: "1rem", color: "#f1f5f9" }}>
+          <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 3, py: 2, zIndex: 10, borderBottom: "1px solid #ffffff" }}>
+            <Typography sx={{ fontWeight: 800, fontSize: "1rem", color: "#ffffff" }}>
               Point camera at product barcode
             </Typography>
             <IconButton
               onClick={() => setIsScanning(false)}
-              sx={{ background: "rgba(255,255,255,0.1)", color: "#fff", "&:hover": { background: "rgba(255,255,255,0.2)" } }}
+              sx={{ bgcolor: "#ffffff", color: "#000000", "&:hover": { bgcolor: "rgba(255,255,255,0.8)" } }}
             >
               <CloseRoundedIcon />
             </IconButton>
@@ -261,13 +259,10 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
           {/* Camera view */}
           <Box sx={{ flex: 1, position: "relative", overflow: "hidden" }}>
             <Scanner onScan={handleScan} />
-            {/* Overlay guides */}
             <Box sx={{ position: "absolute", inset: 0, pointerEvents: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              {/* Animated scan line */}
               <Box className="scan-line-container">
                 <Box className="scan-line" />
               </Box>
-              {/* Corner brackets */}
               <Box sx={{ position: "absolute", width: 220, height: 220 }}>
                 {["tl", "tr", "bl", "br"].map((pos) => (
                   <Box
@@ -277,7 +272,7 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
                       width: 36, height: 36,
                       ...(pos.includes("t") ? { top: 0 } : { bottom: 0 }),
                       ...(pos.includes("l") ? { left: 0 } : { right: 0 }),
-                      borderColor: "#5eead4",
+                      borderColor: "#ffffff",
                       borderStyle: "solid",
                       borderTopWidth: pos.includes("t") ? 4 : 0,
                       borderBottomWidth: pos.includes("b") ? 4 : 0,
@@ -292,8 +287,8 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
           </Box>
 
           {/* Demo hint */}
-          <Box sx={{ px: 3, py: 2.5, textAlign: "center" }}>
-            <Typography sx={{ color: "rgba(255,255,255,0.5)", fontSize: "0.82rem" }}>
+          <Box sx={{ px: 3, py: 2.5, textAlign: "center", bgcolor: "#000000", borderTop: "1px solid #ffffff" }}>
+            <Typography sx={{ color: "rgba(255,255,255,0.8)", fontSize: "0.82rem", fontWeight: 600 }}>
               Or tap an item below to add it instantly:
             </Typography>
             <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", justifyContent: "center", mt: 1.5 }}>
@@ -303,7 +298,7 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
                   label={product.name}
                   size="small"
                   onClick={() => { setIsScanning(false); void executeAddProduct(product.code); }}
-                  sx={{ cursor: "pointer", fontSize: "0.72rem", color: "#5eead4", borderColor: "rgba(20,184,166,0.4)", backgroundColor: "rgba(20,184,166,0.1)" }}
+                  sx={{ cursor: "pointer", fontSize: "0.75rem", fontWeight: 700, color: "#000000", bgcolor: "#ffffff", border: "1.5px solid #ffffff" }}
                   variant="outlined"
                 />
               ))}
@@ -321,27 +316,27 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
               sx={{
                 display: "inline-flex", alignItems: "center", justifyContent: "center",
                 width: 96, height: 96, borderRadius: "50%",
-                background: "linear-gradient(135deg, rgba(52,211,153,0.2), rgba(20,184,166,0.2))",
-                border: "2px solid rgba(52,211,153,0.4)",
+                bgcolor: "#000000",
+                color: "#ffffff",
+                border: "3px solid #000000",
                 mb: 2.5,
-                animation: "pulseGlow 2s ease-in-out infinite",
               }}
             >
-              <CheckCircleRoundedIcon sx={{ fontSize: 54, color: "#34d399" }} />
+              <CheckCircleRoundedIcon sx={{ fontSize: 54, color: "#ffffff" }} />
             </Box>
-            <Typography variant="h3" sx={{ fontWeight: 900, mb: 1 }}>Payment Successful!</Typography>
-            <Typography color="text.secondary">Your exit QR is ready. Show it at the gate.</Typography>
+            <Typography variant="h3" sx={{ fontWeight: 900, mb: 1, color: "#000000" }}>Payment Successful!</Typography>
+            <Typography color="text.secondary" sx={{ fontWeight: 600 }}>Your exit QR is ready. Show it at the gate.</Typography>
           </Box>
 
-          <Card>
+          <Card sx={{ border: "2px solid #000000", boxShadow: "6px 6px 0px #000000", borderRadius: "12px" }}>
             <CardContent sx={{ p: 3 }}>
               <Stack spacing={2.5}>
                 {/* Order info */}
-                <Box sx={{ p: 2, borderRadius: "12px", background: "rgba(52,211,153,0.06)", border: "1px solid rgba(52,211,153,0.15)" }}>
-                  <Typography sx={{ fontWeight: 800, color: "#6ee7b7", fontFamily: "monospace", fontSize: "1.05rem" }}>
+                <Box sx={{ p: 2, borderRadius: "8px", bgcolor: "#ffffff", border: "2px solid #000000" }}>
+                  <Typography sx={{ fontWeight: 900, color: "#000000", fontFamily: "monospace", fontSize: "1.1rem" }}>
                     {receipt.orderNumber}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ fontSize: "0.78rem" }}>
+                  <Typography variant="body2" sx={{ fontSize: "0.8rem", color: "rgba(0,0,0,0.7)", fontWeight: 600 }}>
                     {new Date(receipt.createdAt).toLocaleString()}
                   </Typography>
                 </Box>
@@ -350,29 +345,29 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
                 <Stack spacing={0.75}>
                   {receipt.items.map((item) => (
                     <Box key={item.code} sx={{ display: "flex", justifyContent: "space-between" }}>
-                      <Typography variant="body2" color="text.secondary">{item.name} × {item.quantity}</Typography>
-                      <Typography variant="body2" sx={{ fontWeight: 700 }}>Rs. {(item.price * item.quantity).toFixed(2)}</Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: "#000000" }}>{item.name} × {item.quantity}</Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 800, color: "#000000" }}>Rs. {(item.price * item.quantity).toFixed(2)}</Typography>
                     </Box>
                   ))}
                 </Stack>
 
-                <Divider />
+                <Divider sx={{ borderColor: "#000000", borderWidth: 1 }} />
 
                 <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <Typography sx={{ fontWeight: 700 }}>Total Paid</Typography>
-                  <Typography variant="h5" sx={{ fontWeight: 900, background: "linear-gradient(135deg, #5eead4, #0ea5e9)", backgroundClip: "text", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: "1rem" }}>Total Paid</Typography>
+                  <Typography variant="h4" sx={{ fontWeight: 900, color: "#000000" }}>
                     Rs. {receipt.total.toFixed(2)}
                   </Typography>
                 </Box>
 
-                <Divider />
+                <Divider sx={{ borderColor: "#000000", borderWidth: 1 }} />
 
                 {/* QR Code */}
                 <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
-                  <Box className="qr-glow-container animate-fade-in-up">
+                  <Box sx={{ p: 2, bgcolor: "#ffffff", border: "2px solid #000000", borderRadius: "10px" }}>
                     <QRCodeSVG value={receipt.exitToken} size={200} />
                   </Box>
-                  <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center", maxWidth: 280, fontSize: "0.8rem" }}>
+                  <Typography variant="body2" sx={{ textAlign: "center", maxWidth: 280, fontSize: "0.8rem", color: "rgba(0,0,0,0.75)", fontWeight: 600 }}>
                     Show this QR to the guard at the exit gate. It will be deactivated after verification.
                   </Typography>
                 </Box>
@@ -381,7 +376,7 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
                   variant="outlined"
                   size="large"
                   onClick={() => { setReceipt(null); setSuccessVisible(false); setMessage(null); }}
-                  sx={{ py: 1.5 }}
+                  sx={{ py: 1.5, borderWidth: 2, "&:hover": { borderWidth: 2 } }}
                 >
                   Start New Cart
                 </Button>
@@ -392,16 +387,16 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
       ) : (
         <>
           {/* Manual SKU input area */}
-          <Card className="animate-fade-in-up" sx={{ mb: 2 }}>
+          <Card className="animate-fade-in-up" sx={{ mb: 3, border: "2px solid #000000", boxShadow: "4px 4px 0px #000000", borderRadius: "10px" }}>
             <CardContent sx={{ p: { xs: 2.5, md: 3 } }}>
               <Stack spacing={2}>
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-                  <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: "12px", background: "rgba(20,184,166,0.1)", border: "1px solid rgba(20,184,166,0.2)" }}>
-                    <QrCodeScannerRoundedIcon sx={{ fontSize: 20, color: "#5eead4" }} />
+                  <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: "8px", bgcolor: "#000000", color: "#ffffff" }}>
+                    <QrCodeScannerRoundedIcon sx={{ fontSize: 20, color: "#ffffff" }} />
                   </Box>
                   <Box sx={{ flexGrow: 1 }}>
-                    <Typography variant="h5">Add Items</Typography>
-                    <Typography variant="body2" color="text.secondary">Type a SKU or tap the camera to scan</Typography>
+                    <Typography variant="h5" sx={{ fontWeight: 800 }}>Add Items</Typography>
+                    <Typography variant="body2" sx={{ color: "rgba(0,0,0,0.7)", fontWeight: 500 }}>Type a SKU or tap the camera to scan</Typography>
                   </Box>
                   <Button
                     variant="contained"
@@ -423,21 +418,19 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
                     onKeyDown={(e) => e.key === "Enter" && void addProductByCode()}
                     placeholder="Type SKU code (e.g. SKU-APPLE)"
                     sx={{
-                      flex: 1, px: 2, py: 1.5,
-                      background: "rgba(15,23,42,0.6)",
-                      border: "1px solid rgba(148,163,184,0.15)",
-                      borderRadius: "12px",
-                      color: "#f1f5f9", fontSize: "0.9rem",
+                      flex: 1, px: 2, py: 1.25,
+                      background: "#ffffff",
+                      border: "2px solid #000000",
+                      borderRadius: "6px",
+                      color: "#000000", fontSize: "0.9rem", fontWeight: 600,
                       outline: "none",
-                      transition: "border-color 0.2s, box-shadow 0.2s",
                       fontFamily: "inherit",
                       "&:focus": {
-                        borderColor: "#14b8a6",
-                        boxShadow: "0 0 0 3px rgba(20,184,166,0.15)",
+                        borderWidth: "2.5px",
                       },
                     }}
                   />
-                  <Button variant="outlined" onClick={addProductByCode} disabled={loading} sx={{ px: 2.5, flexShrink: 0 }}>
+                  <Button variant="outlined" onClick={addProductByCode} disabled={loading} sx={{ px: 2.5, flexShrink: 0, borderWidth: 2, "&:hover": { borderWidth: 2 } }}>
                     Add
                   </Button>
                 </Box>
@@ -445,7 +438,7 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
                 {/* Quick-add chips — live inventory */}
                 <Box sx={{ display: "flex", gap: 0.75, flexWrap: "wrap" }}>
                   {inventoryProducts.length === 0 ? (
-                    <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.75rem", fontStyle: "italic" }}>
+                    <Typography variant="body2" sx={{ color: "rgba(0,0,0,0.6)", fontSize: "0.78rem", fontStyle: "italic" }}>
                       No products in inventory yet.
                     </Typography>
                   ) : (
@@ -456,11 +449,11 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
                         onClick={() => void executeAddProduct(product.code)}
                         variant="outlined"
                         size="small"
-                        icon={<LocalOfferRoundedIcon sx={{ fontSize: 13 }} />}
+                        icon={<LocalOfferRoundedIcon sx={{ fontSize: 13, color: "#000000" }} />}
                         sx={{
-                          fontSize: "0.7rem", cursor: "pointer",
-                          transition: "all 0.15s ease",
-                          "&:hover": { borderColor: "#14b8a6", backgroundColor: "rgba(20,184,166,0.08)" },
+                          fontSize: "0.75rem", cursor: "pointer", fontWeight: 700,
+                          border: "1.5px solid #000000", color: "#000000", bgcolor: "#ffffff",
+                          "&:hover": { backgroundColor: "#000000", color: "#ffffff", "& .MuiSvgIcon-root": { color: "#ffffff" } },
                         }}
                       />
                     ))
@@ -474,24 +467,24 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
           </Card>
 
           {/* Cart */}
-          <Card className="animate-fade-in-up" sx={{ animationDelay: "0.05s" }}>
+          <Card className="animate-fade-in-up" sx={{ border: "2px solid #000000", boxShadow: "4px 4px 0px #000000", borderRadius: "10px" }}>
             <CardContent sx={{ p: { xs: 2, md: 3 } }}>
               <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 2 }}>
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-                  <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: "12px", background: "rgba(96,165,250,0.1)", border: "1px solid rgba(96,165,250,0.2)" }}>
-                    <ShoppingCartCheckoutRoundedIcon sx={{ fontSize: 20, color: "#93bbfd" }} />
+                  <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: "8px", bgcolor: "#000000", color: "#ffffff" }}>
+                    <ShoppingCartCheckoutRoundedIcon sx={{ fontSize: 20, color: "#ffffff" }} />
                   </Box>
-                  <Typography variant="h5">Cart</Typography>
+                  <Typography variant="h5" sx={{ fontWeight: 800 }}>Cart</Typography>
                 </Box>
                 {cart.length > 0 && (
-                  <Chip label={`${itemCount} item${itemCount !== 1 ? "s" : ""}`} size="small" sx={{ background: "rgba(20,184,166,0.1)", color: "#5eead4", fontWeight: 700, fontSize: "0.72rem" }} />
+                  <Chip label={`${itemCount} item${itemCount !== 1 ? "s" : ""}`} size="small" sx={{ bgcolor: "#000000", color: "#ffffff", fontWeight: 800, fontSize: "0.75rem" }} />
                 )}
               </Box>
 
               {cart.length === 0 ? (
                 <Box sx={{ textAlign: "center", py: 4 }}>
-                  <ShoppingCartCheckoutRoundedIcon sx={{ fontSize: 48, color: "rgba(148,163,184,0.2)", mb: 1 }} />
-                  <Typography color="text.secondary" sx={{ fontSize: "0.88rem" }}>
+                  <ShoppingCartCheckoutRoundedIcon sx={{ fontSize: 48, color: "rgba(0,0,0,0.3)", mb: 1 }} />
+                  <Typography sx={{ fontSize: "0.88rem", color: "rgba(0,0,0,0.7)", fontWeight: 600 }}>
                     No items yet. Scan or type a SKU above.
                   </Typography>
                 </Box>
@@ -505,49 +498,46 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
                         display: "grid",
                         gridTemplateColumns: "60px 1fr auto",
                         gap: 2, alignItems: "center",
-                        p: 1.5, borderRadius: "14px",
-                        transition: "background 0.15s",
-                        "&:hover": { background: "rgba(255,255,255,0.025)" },
-                        animationDelay: `${index * 0.04}s`,
-                        borderBottom: index < cart.length - 1 ? "1px solid rgba(148,163,184,0.06)" : "none",
+                        p: 1.5, borderRadius: "8px",
+                        borderBottom: index < cart.length - 1 ? "1.5px solid #000000" : "none",
                       }}
                     >
                       {/* Image / placeholder */}
                       <Box
                         sx={{
-                          width: 60, height: 60, borderRadius: "12px",
-                          overflow: "hidden", border: "1px solid rgba(148,163,184,0.1)",
+                          width: 60, height: 60, borderRadius: "8px",
+                          overflow: "hidden", border: "1.5px solid #000000",
                           display: "flex", alignItems: "center", justifyContent: "center",
-                          background: item.image ? "transparent" : "rgba(148,163,184,0.06)",
+                          bgcolor: "#ffffff",
                           flexShrink: 0,
                         }}
                       >
                         {item.image ? (
                           <Image src={item.image} alt={item.name} width={60} height={60} style={{ objectFit: "cover" }} />
                         ) : (
-                          <LocalOfferRoundedIcon sx={{ fontSize: 26, color: "rgba(148,163,184,0.25)" }} />
+                          <LocalOfferRoundedIcon sx={{ fontSize: 26, color: "#000000" }} />
                         )}
                       </Box>
 
                       {/* Info */}
                       <Box sx={{ overflow: "hidden" }}>
-                        <Typography sx={{ fontWeight: 700, fontSize: "0.9rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.name}</Typography>
-                        <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.75rem" }}>
+                        <Typography sx={{ fontWeight: 800, fontSize: "0.95rem", color: "#000000" }}>{item.name}</Typography>
+                        <Typography variant="body2" sx={{ color: "rgba(0,0,0,0.7)", fontSize: "0.78rem", fontWeight: 600 }}>
                           Rs. {item.price.toFixed(2)} each
                         </Typography>
-                        <Typography sx={{ color: "#5eead4", fontWeight: 700, fontSize: "0.8rem" }}>
+                        <Typography sx={{ color: "#000000", fontWeight: 900, fontSize: "0.85rem" }}>
                           Rs. {(item.price * item.quantity).toFixed(2)}
                         </Typography>
                       </Box>
 
                       {/* Qty controls */}
-                      <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, background: "rgba(255,255,255,0.03)", borderRadius: "10px", border: "1px solid rgba(148,163,184,0.08)", p: 0.5 }}>
+                      <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, bgcolor: "#ffffff", borderRadius: "6px", border: "1.5px solid #000000", p: 0.5 }}>
                         <IconButton size="small" onClick={() => updateQty(item.code, -1)}>
-                          {item.quantity === 1 ? <DeleteOutlineRoundedIcon sx={{ fontSize: 16, color: "#fca5a5" }} /> : <RemoveRoundedIcon sx={{ fontSize: 16 }} />}
+                          {item.quantity === 1 ? <DeleteOutlineRoundedIcon sx={{ fontSize: 16, color: "#000000" }} /> : <RemoveRoundedIcon sx={{ fontSize: 16, color: "#000000" }} />}
                         </IconButton>
-                        <Typography sx={{ minWidth: 24, textAlign: "center", fontWeight: 800, fontSize: "0.9rem" }}>{item.quantity}</Typography>
+                        <Typography sx={{ minWidth: 24, textAlign: "center", fontWeight: 900, fontSize: "0.95rem" }}>{item.quantity}</Typography>
                         <IconButton size="small" onClick={() => updateQty(item.code, 1)}>
-                          <AddRoundedIcon sx={{ fontSize: 16 }} />
+                          <AddRoundedIcon sx={{ fontSize: 16, color: "#000000" }} />
                         </IconButton>
                       </Box>
                     </Box>
@@ -564,24 +554,21 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
         <Box
           sx={{
             position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 150,
-            background: "rgba(10,14,23,0.95)",
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
-            borderTop: "1px solid rgba(148,163,184,0.1)",
+            bgcolor: "#ffffff",
+            borderTop: "2px solid #000000",
             px: { xs: 2, md: 3 }, py: 2,
           }}
         >
           <Box sx={{ maxWidth: "lg", mx: "auto", display: "flex", alignItems: "center", gap: 2 }}>
             <Box sx={{ flexGrow: 1 }}>
-              <Typography sx={{ fontSize: "0.75rem", color: "text.secondary" }}>
+              <Typography sx={{ fontSize: "0.78rem", color: "rgba(0,0,0,0.7)", fontWeight: 700 }}>
                 {itemCount} item{itemCount !== 1 ? "s" : ""} in cart
               </Typography>
               <Typography
                 variant="h4"
                 sx={{
                   fontWeight: 900, lineHeight: 1.1,
-                  background: "linear-gradient(135deg, #5eead4, #0ea5e9)",
-                  backgroundClip: "text", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
+                  color: "#000000",
                 }}
               >
                 Rs. {total.toFixed(2)}
@@ -594,14 +581,15 @@ export function ShopperPanel({ user }: ShopperPanelProps) {
               disabled={loading}
               startIcon={<PaymentsRoundedIcon />}
               sx={{
-                py: 1.75, px: 4, fontSize: "1rem", fontWeight: 800,
-                background: "linear-gradient(135deg, #14b8a6 0%, #0ea5e9 100%)",
-                boxShadow: "0 4px 24px rgba(20,184,166,0.45)",
+                py: 1.5, px: 4, fontSize: "1rem", fontWeight: 900,
+                bgcolor: "#000000",
+                color: "#ffffff",
+                border: "2px solid #000000",
                 "&:hover": {
-                  background: "linear-gradient(135deg, #0d9488 0%, #0284c7 100%)",
-                  boxShadow: "0 6px 32px rgba(20,184,166,0.6)",
+                  bgcolor: "#ffffff",
+                  color: "#000000",
                 },
-                borderRadius: "16px",
+                borderRadius: "8px",
                 flexShrink: 0,
               }}
             >

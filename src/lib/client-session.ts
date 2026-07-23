@@ -11,7 +11,7 @@ export function getStoredUser() {
 
   if (!raw) {
     return null;
-  }
+  } 
 
   try {
     return JSON.parse(raw) as SessionUser;

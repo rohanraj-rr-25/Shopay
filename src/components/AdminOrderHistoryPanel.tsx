@@ -85,22 +85,22 @@ export function AdminOrderHistoryPanel({ user: _user }: Props) {
         <Box
           sx={{
             display: "flex", alignItems: "center", justifyContent: "center",
-            width: 44, height: 44, borderRadius: "14px",
-            background: "rgba(96, 165, 250, 0.1)", border: "1px solid rgba(96, 165, 250, 0.2)",
+            width: 44, height: 44, borderRadius: "8px",
+            bgcolor: "#000000", color: "#ffffff",
           }}
         >
-          <ReceiptLongRoundedIcon sx={{ fontSize: 22, color: "#93bbfd" }} />
+          <ReceiptLongRoundedIcon sx={{ fontSize: 22, color: "#ffffff" }} />
         </Box>
         <Box>
-          <Typography variant="h4">Order History</Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="h4" sx={{ fontWeight: 900 }}>Order History</Typography>
+          <Typography variant="body2" sx={{ color: "rgba(0,0,0,0.7)", fontWeight: 600 }}>
             {total} total order{total !== 1 ? "s" : ""} in the system
           </Typography>
         </Box>
       </Box>
 
       {/* Filters */}
-      <Card>
+      <Card sx={{ border: "2px solid #000000", boxShadow: "4px 4px 0px #000000", borderRadius: "10px" }}>
         <CardContent sx={{ p: { xs: 2, md: 3 } }}>
           <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ alignItems: "flex-end" }}>
             <TextField
@@ -114,7 +114,7 @@ export function AdminOrderHistoryPanel({ user: _user }: Props) {
                 input: {
                   startAdornment: (
                     <InputAdornment position="start">
-                      <SearchRoundedIcon sx={{ fontSize: 18, color: "text.secondary" }} />
+                      <SearchRoundedIcon sx={{ fontSize: 18, color: "#000000" }} />
                     </InputAdornment>
                   ),
                 },
@@ -154,10 +154,10 @@ export function AdminOrderHistoryPanel({ user: _user }: Props) {
       {error && <Alert severity="error">{error}</Alert>}
 
       {/* Orders list */}
-      <Card>
+      <Card sx={{ border: "2px solid #000000", boxShadow: "4px 4px 0px #000000", borderRadius: "10px" }}>
         <CardContent sx={{ p: { xs: 1.5, md: 2.5 } }}>
           {loading ? (
-            <Typography color="text.secondary" sx={{ p: 3, textAlign: "center" }}>
+            <Typography sx={{ p: 3, textAlign: "center", fontWeight: 700 }}>
               Loading orders…
             </Typography>
           ) : orders.length === 0 ? (
@@ -170,11 +170,11 @@ export function AdminOrderHistoryPanel({ user: _user }: Props) {
                   display: "grid",
                   gridTemplateColumns: "1fr 1.5fr 80px 100px 120px 100px 36px",
                   gap: 2, px: 2, py: 1.5,
-                  borderBottom: "1px solid rgba(148,163,184,0.1)",
+                  borderBottom: "2px solid #000000",
                 }}
               >
                 {["Order ID", "Customer", "Items", "Total", "Date", "Status", ""].map((h) => (
-                  <Typography key={h} sx={{ fontSize: "0.72rem", fontWeight: 700, color: "text.secondary", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                  <Typography key={h} sx={{ fontSize: "0.75rem", fontWeight: 900, color: "#000000", textTransform: "uppercase", letterSpacing: "0.05em" }}>
                     {h}
                   </Typography>
                 ))}
@@ -189,44 +189,41 @@ export function AdminOrderHistoryPanel({ user: _user }: Props) {
                       gridTemplateColumns: "1fr 1.5fr 80px 100px 120px 100px 36px",
                       gap: 2, px: 2, py: 1.75,
                       cursor: "pointer",
-                      transition: "background 0.15s",
-                      "&:hover": { background: "rgba(255,255,255,0.025)" },
-                      borderBottom: idx < orders.length - 1 ? "1px solid rgba(148,163,184,0.06)" : "none",
+                      borderBottom: idx < orders.length - 1 ? "1.5px solid #000000" : "none",
+                      "&:hover": { bgcolor: "rgba(0,0,0,0.04)" },
                     }}
                   >
-                    <Typography sx={{ fontSize: "0.82rem", fontWeight: 700, color: "#5eead4", fontFamily: "monospace" }}>
+                    <Typography sx={{ fontSize: "0.85rem", fontWeight: 900, color: "#000000", fontFamily: "monospace" }}>
                       {order.orderNumber}
                     </Typography>
                     <Box>
-                      <Typography sx={{ fontSize: "0.82rem", fontWeight: 600 }}>{order.customerName}</Typography>
-                      <Typography sx={{ fontSize: "0.72rem", color: "text.secondary" }}>{order.customerEmail}</Typography>
+                      <Typography sx={{ fontSize: "0.85rem", fontWeight: 800 }}>{order.customerName}</Typography>
+                      <Typography sx={{ fontSize: "0.75rem", color: "rgba(0,0,0,0.7)", fontWeight: 600 }}>{order.customerEmail}</Typography>
                     </Box>
-                    <Typography sx={{ fontSize: "0.82rem", color: "text.secondary" }}>
+                    <Typography sx={{ fontSize: "0.85rem", color: "rgba(0,0,0,0.75)", fontWeight: 600 }}>
                       {order.items.length} item{order.items.length !== 1 ? "s" : ""}
                     </Typography>
-                    <Typography sx={{ fontSize: "0.85rem", fontWeight: 700, color: "#f1f5f9" }}>
+                    <Typography sx={{ fontSize: "0.9rem", fontWeight: 900, color: "#000000" }}>
                       Rs. {order.total.toFixed(2)}
                     </Typography>
                     <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-                      <AccessTimeRoundedIcon sx={{ fontSize: 13, color: "text.secondary" }} />
-                      <Typography sx={{ fontSize: "0.72rem", color: "text.secondary" }}>
+                      <AccessTimeRoundedIcon sx={{ fontSize: 14, color: "#000000" }} />
+                      <Typography sx={{ fontSize: "0.75rem", color: "rgba(0,0,0,0.8)", fontWeight: 600 }}>
                         {new Date(order.createdAt).toLocaleDateString()}
                       </Typography>
                     </Box>
                     <Chip
-                      icon={order.exitStatus === "verified" ? <VerifiedRoundedIcon sx={{ fontSize: 13 }} /> : undefined}
+                      icon={order.exitStatus === "verified" ? <VerifiedRoundedIcon sx={{ fontSize: 13, color: "#000000" }} /> : undefined}
                       label={order.exitStatus === "verified" ? "Verified" : "Active"}
                       size="small"
                       sx={{
-                        fontSize: "0.68rem", fontWeight: 700, height: 22,
-                        backgroundColor: order.exitStatus === "verified"
-                          ? "rgba(52,211,153,0.12)"
-                          : "rgba(251,191,36,0.12)",
-                        color: order.exitStatus === "verified" ? "#6ee7b7" : "#fcd34d",
-                        border: `1px solid ${order.exitStatus === "verified" ? "rgba(52,211,153,0.3)" : "rgba(251,191,36,0.3)"}`,
+                        fontSize: "0.72rem", fontWeight: 800, height: 24,
+                        backgroundColor: "#ffffff",
+                        color: "#000000",
+                        border: "1.5px solid #000000",
                       }}
                     />
-                    <IconButton size="small" sx={{ color: "text.secondary" }}>
+                    <IconButton size="small" sx={{ color: "#000000" }}>
                       {expandedId === order._id ? <ExpandLessRoundedIcon sx={{ fontSize: 18 }} /> : <ExpandMoreRoundedIcon sx={{ fontSize: 18 }} />}
                     </IconButton>
                   </Box>
@@ -235,35 +232,35 @@ export function AdminOrderHistoryPanel({ user: _user }: Props) {
                   <Collapse in={expandedId === order._id}>
                     <Box
                       sx={{
-                        mx: 2, mb: 1.5, p: 2, borderRadius: "12px",
-                        background: "rgba(255,255,255,0.02)",
-                        border: "1px solid rgba(148,163,184,0.08)",
+                        mx: 2, mb: 1.5, p: 2, borderRadius: "6px",
+                        bgcolor: "#ffffff",
+                        border: "1.5px solid #000000",
                       }}
                     >
                       <Stack spacing={1}>
                         <Box sx={{ display: "flex", justifyContent: "space-between", mb: 0.5 }}>
-                          <Typography sx={{ fontSize: "0.72rem", fontWeight: 700, color: "text.secondary", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                          <Typography sx={{ fontSize: "0.75rem", fontWeight: 900, color: "#000000", textTransform: "uppercase" }}>
                             Items
                           </Typography>
-                          <Typography sx={{ fontSize: "0.72rem", color: "text.secondary" }}>
+                          <Typography sx={{ fontSize: "0.75rem", fontWeight: 700, color: "rgba(0,0,0,0.7)" }}>
                             Payment: {order.paymentMethod}
                           </Typography>
                         </Box>
                         {order.items.map((item) => (
                           <Box key={item.code} sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                             <Box>
-                              <Typography sx={{ fontSize: "0.83rem", fontWeight: 600 }}>{item.name}</Typography>
-                              <Typography sx={{ fontSize: "0.72rem", color: "text.secondary" }}>{item.code} × {item.quantity}</Typography>
+                              <Typography sx={{ fontSize: "0.85rem", fontWeight: 800 }}>{item.name}</Typography>
+                              <Typography sx={{ fontSize: "0.75rem", color: "rgba(0,0,0,0.7)", fontWeight: 600 }}>{item.code} × {item.quantity}</Typography>
                             </Box>
-                            <Typography sx={{ fontSize: "0.83rem", fontWeight: 700, color: "#5eead4" }}>
+                            <Typography sx={{ fontSize: "0.85rem", fontWeight: 900, color: "#000000" }}>
                               Rs. {(item.price * item.quantity).toFixed(2)}
                             </Typography>
                           </Box>
                         ))}
-                        <Divider />
+                        <Divider sx={{ borderColor: "#000000", borderWidth: 1 }} />
                         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                          <Typography sx={{ fontWeight: 700 }}>Total</Typography>
-                          <Typography sx={{ fontWeight: 800, color: "#5eead4" }}>Rs. {order.total.toFixed(2)}</Typography>
+                          <Typography sx={{ fontWeight: 800 }}>Total</Typography>
+                          <Typography sx={{ fontWeight: 900, color: "#000000" }}>Rs. {order.total.toFixed(2)}</Typography>
                         </Box>
                       </Stack>
                     </Box>
@@ -283,13 +280,13 @@ export function AdminOrderHistoryPanel({ user: _user }: Props) {
               <IconButton
                 onClick={() => handlePageChange(page - 1)}
                 disabled={page <= 1 || loading}
-                sx={{ border: "1px solid rgba(148,163,184,0.15)", borderRadius: "10px" }}
+                sx={{ border: "2px solid #000000", borderRadius: "6px", color: "#000000" }}
               >
                 <ArrowBackRoundedIcon sx={{ fontSize: 18 }} />
               </IconButton>
             </span>
           </Tooltip>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ fontWeight: 700, color: "#000000" }}>
             Page {page} of {totalPages} · {total} orders
           </Typography>
           <Tooltip title="Next page">
@@ -297,7 +294,7 @@ export function AdminOrderHistoryPanel({ user: _user }: Props) {
               <IconButton
                 onClick={() => handlePageChange(page + 1)}
                 disabled={page >= totalPages || loading}
-                sx={{ border: "1px solid rgba(148,163,184,0.15)", borderRadius: "10px" }}
+                sx={{ border: "2px solid #000000", borderRadius: "6px", color: "#000000" }}
               >
                 <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} />
               </IconButton>

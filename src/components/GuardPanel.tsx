@@ -127,7 +127,7 @@ export function GuardPanel({ user }: GuardPanelProps) {
   };
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "background.default", position: "relative" }}>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#ffffff", color: "#000000", position: "relative" }}>
       {/* Full-screen status flash overlay */}
       {statusFlash && (
         <Box
@@ -135,29 +135,29 @@ export function GuardPanel({ user }: GuardPanelProps) {
             position: "fixed", inset: 0, zIndex: 9999,
             display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
             gap: 3, px: 4,
-            background: statusFlash === "verified"
-              ? "linear-gradient(135deg, rgba(4,120,87,0.97), rgba(5,150,105,0.97))"
-              : "linear-gradient(135deg, rgba(127,29,29,0.97), rgba(185,28,28,0.97))",
+            bgcolor: statusFlash === "verified" ? "#000000" : "#ffffff",
+            color: statusFlash === "verified" ? "#ffffff" : "#000000",
+            border: statusFlash === "verified" ? "none" : "6px solid #000000",
             animation: "fadeIn 0.2s ease",
           }}
         >
           {statusFlash === "verified" ? (
-            <CheckCircleRoundedIcon sx={{ fontSize: 96, color: "#6ee7b7" }} />
+            <CheckCircleRoundedIcon sx={{ fontSize: 108, color: "#ffffff" }} />
           ) : (
-            <CancelRoundedIcon sx={{ fontSize: 96, color: "#fca5a5" }} />
+            <CancelRoundedIcon sx={{ fontSize: 108, color: "#000000" }} />
           )}
-          <Typography variant="h2" sx={{ color: "#fff", textAlign: "center", fontWeight: 900 }}>
+          <Typography variant="h2" sx={{ color: statusFlash === "verified" ? "#ffffff" : "#000000", textAlign: "center", fontWeight: 900 }}>
             {statusFlash === "verified" ? "VERIFIED" : statusFlash === "already_used" ? "ALREADY USED" : "INVALID"}
           </Typography>
-          <Typography sx={{ color: "rgba(255,255,255,0.75)", textAlign: "center", fontSize: "1.1rem" }}>
+          <Typography sx={{ color: statusFlash === "verified" ? "rgba(255,255,255,0.85)" : "rgba(0,0,0,0.85)", textAlign: "center", fontSize: "1.15rem", fontWeight: 700 }}>
             {statusFlash === "verified"
               ? "Exit QR has been verified and deactivated."
               : statusFlash === "already_used"
               ? "This QR code was already scanned and is no longer active."
               : "Could not verify this exit QR. Please try again."}
           </Typography>
-          <Box sx={{ mt: 1, px: 4, py: 1.5, borderRadius: "12px", background: "rgba(255,255,255,0.1)" }}>
-            <Typography sx={{ color: "rgba(255,255,255,0.6)", fontSize: "0.85rem" }}>Dismissing automatically…</Typography>
+          <Box sx={{ mt: 1, px: 4, py: 1.5, borderRadius: "8px", border: `2px solid ${statusFlash === "verified" ? "#ffffff" : "#000000"}` }}>
+            <Typography sx={{ fontSize: "0.88rem", fontWeight: 700 }}>Dismissing automatically…</Typography>
           </Box>
         </Box>
       )}
@@ -166,25 +166,24 @@ export function GuardPanel({ user }: GuardPanelProps) {
       <Box
         sx={{
           position: "sticky", top: 0, zIndex: 100,
-          background: "rgba(10,14,23,0.9)", backdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(148,163,184,0.08)",
+          bgcolor: "#ffffff", borderBottom: "2px solid #000000",
         }}
       >
         <Container maxWidth="md">
           <Box sx={{ display: "flex", alignItems: "center", py: 1.75, gap: 2 }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexGrow: 1 }}>
-              <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", width: 32, height: 32, borderRadius: "9px", background: "rgba(96,165,250,0.1)", border: "1px solid rgba(96,165,250,0.2)" }}>
-                <StorefrontRoundedIcon sx={{ fontSize: 17, color: "#93bbfd" }} />
+              <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", width: 34, height: 34, borderRadius: "6px", bgcolor: "#000000", color: "#ffffff" }}>
+                <StorefrontRoundedIcon sx={{ fontSize: 18, color: "#ffffff" }} />
               </Box>
-              <Typography sx={{ fontWeight: 800, fontSize: "0.88rem" }}>Guard Station</Typography>
+              <Typography sx={{ fontWeight: 900, fontSize: "0.95rem" }}>Guard Station</Typography>
             </Box>
             <Chip
               label={user.name}
               size="small"
-              sx={{ fontSize: "0.72rem", fontWeight: 700, color: "#93bbfd", borderColor: "rgba(96,165,250,0.3)", backgroundColor: "rgba(96,165,250,0.08)" }}
+              sx={{ fontSize: "0.75rem", fontWeight: 800, color: "#000000", borderColor: "#000000", backgroundColor: "#ffffff" }}
               variant="outlined"
             />
-            <IconButton size="small" onClick={handleLogout} title="Logout" sx={{ color: "#64748b", "&:hover": { color: "#fca5a5" } }}>
+            <IconButton size="small" onClick={handleLogout} title="Logout" sx={{ color: "#000000", border: "1.5px solid #000000" }}>
               <LogoutRoundedIcon sx={{ fontSize: 18 }} />
             </IconButton>
           </Box>
@@ -195,34 +194,31 @@ export function GuardPanel({ user }: GuardPanelProps) {
         <Stack spacing={3} sx={{ maxWidth: 640, mx: "auto" }}>
           {/* Header */}
           <Box sx={{ textAlign: "center" }}>
-            <Box sx={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 64, height: 64, borderRadius: "20px", background: "rgba(96,165,250,0.1)", border: "1px solid rgba(96,165,250,0.2)", mb: 2 }}>
-              <ShieldRoundedIcon sx={{ fontSize: 32, color: "#93bbfd" }} />
+            <Box sx={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 64, height: 64, borderRadius: "12px", bgcolor: "#000000", color: "#ffffff", mb: 2 }}>
+              <ShieldRoundedIcon sx={{ fontSize: 36, color: "#ffffff" }} />
             </Box>
-            <Typography variant="h3" sx={{ mb: 1 }}>Guard Verification</Typography>
-            <Typography color="text.secondary">
+            <Typography variant="h3" sx={{ mb: 1, fontWeight: 900 }}>Guard Verification</Typography>
+            <Typography sx={{ color: "rgba(0,0,0,0.75)", fontWeight: 600 }}>
               Scan or paste the exit QR token to verify a shopper&apos;s purchase.
             </Typography>
           </Box>
 
           {/* Token input card */}
-          <Card>
+          <Card sx={{ border: "2px solid #000000", boxShadow: "4px 4px 0px #000000", borderRadius: "10px" }}>
             <CardContent sx={{ p: { xs: 2.5, md: 3.5 } }}>
               <Stack spacing={2.5}>
                 {/* Camera scanner */}
                 {isScanning && (
                   <Box
                     sx={{
-                      position: "relative", width: "100%", borderRadius: "20px",
-                      overflow: "hidden", border: "1px solid rgba(96,165,250,0.25)",
-                      background: "#000",
+                      position: "relative", width: "100%", borderRadius: "10px",
+                      overflow: "hidden", border: "2px solid #000000",
+                      background: "#000000",
                     }}
                   >
                     <Scanner onScan={handleScan} />
-                    {/* Scan overlay corners */}
                     <Box sx={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-                      {/* Animated scan line */}
                       <Box className="scan-line" />
-                      {/* Corner guides */}
                       {["tl", "tr", "bl", "br"].map((pos) => (
                         <Box
                           key={pos}
@@ -231,7 +227,7 @@ export function GuardPanel({ user }: GuardPanelProps) {
                             width: 28, height: 28,
                             ...(pos.includes("t") ? { top: 16 } : { bottom: 16 }),
                             ...(pos.includes("l") ? { left: 16 } : { right: 16 }),
-                            borderColor: "#93bbfd",
+                            borderColor: "#ffffff",
                             borderStyle: "solid",
                             borderTopWidth: pos.includes("t") ? 3 : 0,
                             borderBottomWidth: pos.includes("b") ? 3 : 0,
@@ -247,8 +243,8 @@ export function GuardPanel({ user }: GuardPanelProps) {
                       onClick={() => setIsScanning(false)}
                       sx={{
                         position: "absolute", top: 8, right: 8, zIndex: 10,
-                        background: "rgba(0,0,0,0.5)", color: "#fff",
-                        "&:hover": { background: "rgba(0,0,0,0.7)" },
+                        bgcolor: "#ffffff", color: "#000000",
+                        "&:hover": { bgcolor: "rgba(255,255,255,0.8)" },
                       }}
                     >
                       <CloseRoundedIcon sx={{ fontSize: 18 }} />
@@ -281,10 +277,10 @@ export function GuardPanel({ user }: GuardPanelProps) {
                       onClick={() => setIsScanning(!isScanning)}
                       title={isScanning ? "Close camera" : "Scan QR with camera"}
                       sx={{
-                        border: "1px solid rgba(96,165,250,0.3)",
-                        borderRadius: "12px",
-                        color: isScanning ? "#fca5a5" : "#93bbfd",
-                        "&:hover": { background: "rgba(96,165,250,0.08)" },
+                        border: "2px solid #000000",
+                        borderRadius: "6px",
+                        color: "#000000",
+                        "&:hover": { bgcolor: "#000000", color: "#ffffff" },
                       }}
                     >
                       {isScanning ? <CloseRoundedIcon /> : <CameraAltRoundedIcon />}
@@ -302,8 +298,10 @@ export function GuardPanel({ user }: GuardPanelProps) {
           {order ? (
             <Card
               sx={{
-                borderColor: order.exitStatus === "active" ? "rgba(251,191,36,0.2)" : "rgba(52,211,153,0.2)",
-                background: order.exitStatus === "active" ? "rgba(251,191,36,0.04)" : "rgba(52,211,153,0.04)",
+                border: "2px solid #000000",
+                boxShadow: "6px 6px 0px #000000",
+                borderRadius: "10px",
+                bgcolor: "#ffffff",
               }}
             >
               <CardContent sx={{ p: { xs: 2.5, md: 3.5 } }}>
@@ -313,34 +311,33 @@ export function GuardPanel({ user }: GuardPanelProps) {
                       <Box
                         sx={{
                           display: "flex", alignItems: "center", justifyContent: "center",
-                          width: 40, height: 40, borderRadius: "12px",
-                          background: order.exitStatus === "active" ? "rgba(251,191,36,0.1)" : "rgba(52,211,153,0.1)",
-                          border: `1px solid ${order.exitStatus === "active" ? "rgba(251,191,36,0.25)" : "rgba(52,211,153,0.25)"}`,
+                          width: 40, height: 40, borderRadius: "8px",
+                          bgcolor: "#000000", color: "#ffffff",
                         }}
                       >
-                        <ReceiptLongRoundedIcon sx={{ fontSize: 20, color: order.exitStatus === "active" ? "#fcd34d" : "#6ee7b7" }} />
+                        <ReceiptLongRoundedIcon sx={{ fontSize: 20, color: "#ffffff" }} />
                       </Box>
                       <Box>
-                        <Typography variant="h6" sx={{ fontWeight: 700 }}>{order.orderNumber}</Typography>
-                        <Typography variant="body2" color="text.secondary" sx={{ fontSize: "0.78rem" }}>
+                        <Typography variant="h6" sx={{ fontWeight: 900 }}>{order.orderNumber}</Typography>
+                        <Typography variant="body2" sx={{ fontSize: "0.78rem", color: "rgba(0,0,0,0.7)", fontWeight: 600 }}>
                           {order.customerName} · {order.customerEmail}
                         </Typography>
                       </Box>
                     </Box>
                     <Chip
-                      icon={order.exitStatus === "verified" ? <VerifiedRoundedIcon sx={{ fontSize: 16 }} /> : undefined}
+                      icon={order.exitStatus === "verified" ? <VerifiedRoundedIcon sx={{ fontSize: 16, color: "#000000" }} /> : undefined}
                       label={order.exitStatus === "active" ? "Active" : "Verified"}
                       size="small"
                       sx={{
-                        fontWeight: 700, fontSize: "0.72rem",
-                        backgroundColor: order.exitStatus === "active" ? "rgba(251,191,36,0.12)" : "rgba(52,211,153,0.12)",
-                        color: order.exitStatus === "active" ? "#fcd34d" : "#6ee7b7",
-                        border: `1px solid ${order.exitStatus === "active" ? "rgba(251,191,36,0.3)" : "rgba(52,211,153,0.3)"}`,
+                        fontWeight: 800, fontSize: "0.75rem",
+                        backgroundColor: "#ffffff",
+                        color: "#000000",
+                        border: "1.5px solid #000000",
                       }}
                     />
                   </Box>
 
-                  <Divider />
+                  <Divider sx={{ borderColor: "#000000", borderWidth: 1 }} />
 
                   {/* Items */}
                   <Stack spacing={1}>
@@ -349,40 +346,33 @@ export function GuardPanel({ user }: GuardPanelProps) {
                         key={item.code}
                         sx={{
                           display: "flex", justifyContent: "space-between", alignItems: "center",
-                          p: 1.5, borderRadius: "10px",
-                          background: "rgba(255,255,255,0.02)",
-                          border: "1px solid rgba(148,163,184,0.06)",
+                          p: 1.5, borderRadius: "6px",
+                          bgcolor: "#ffffff",
+                          border: "1.5px solid #000000",
                         }}
                       >
                         <Box>
-                          <Typography sx={{ fontWeight: 700, fontSize: "1rem" }}>{item.name} × {item.quantity}</Typography>
-                          <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.75rem" }}>{item.code}</Typography>
+                          <Typography sx={{ fontWeight: 800, fontSize: "0.95rem" }}>{item.name} × {item.quantity}</Typography>
+                          <Typography variant="body2" sx={{ color: "rgba(0,0,0,0.7)", fontSize: "0.75rem", fontWeight: 600 }}>{item.code}</Typography>
                         </Box>
-                        <Typography sx={{ fontWeight: 700, fontSize: "0.95rem" }}>
+                        <Typography sx={{ fontWeight: 900, fontSize: "0.95rem" }}>
                           Rs. {(item.price * item.quantity).toFixed(2)}
                         </Typography>
                       </Box>
                     ))}
                   </Stack>
 
-                  <Divider />
+                  <Divider sx={{ borderColor: "#000000", borderWidth: 1 }} />
 
                   <Box
                     sx={{
                       display: "flex", justifyContent: "space-between", alignItems: "center",
-                      p: 2, borderRadius: "14px",
-                      background: "rgba(20,184,166,0.06)", border: "1px solid rgba(20,184,166,0.12)",
+                      p: 2, borderRadius: "8px",
+                      bgcolor: "#ffffff", border: "2px solid #000000",
                     }}
                   >
-                    <Typography sx={{ fontWeight: 700 }}>Total</Typography>
-                    <Typography
-                      variant="h5"
-                      sx={{
-                        fontWeight: 800,
-                        background: "linear-gradient(135deg, #5eead4, #0ea5e9)",
-                        backgroundClip: "text", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-                      }}
-                    >
+                    <Typography sx={{ fontWeight: 800 }}>Total</Typography>
+                    <Typography variant="h4" sx={{ fontWeight: 900, color: "#000000" }}>
                       Rs. {order.total.toFixed(2)}
                     </Typography>
                   </Box>
@@ -394,17 +384,7 @@ export function GuardPanel({ user }: GuardPanelProps) {
                     onClick={verifyOrder}
                     disabled={order.exitStatus === "verified" || loading}
                     sx={{
-                      py: 1.75, fontSize: "1rem", fontWeight: 800,
-                      background: order.exitStatus === "verified"
-                        ? "rgba(52,211,153,0.15)"
-                        : "linear-gradient(135deg, #3b82f6, #6366f1)",
-                      boxShadow: order.exitStatus === "verified" ? "none" : "0 4px 20px rgba(59,130,246,0.4)",
-                      "&:hover": {
-                        background: order.exitStatus === "verified"
-                          ? "rgba(52,211,153,0.15)"
-                          : "linear-gradient(135deg, #2563eb, #4f46e5)",
-                        boxShadow: order.exitStatus === "verified" ? "none" : "0 6px 28px rgba(59,130,246,0.5)",
-                      },
+                      py: 1.5, fontSize: "1rem", fontWeight: 900,
                     }}
                   >
                     {order.exitStatus === "verified" ? "Already Verified ✓" : loading ? "Verifying…" : "Mark as Verified"}

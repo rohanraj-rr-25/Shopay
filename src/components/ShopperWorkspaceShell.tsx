@@ -41,16 +41,14 @@ export function ShopperWorkspaceShell({ user }: { user: SessionUser }) {
   };
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "background.default", display: "flex", flexDirection: "column" }}>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#ffffff", color: "#000000", display: "flex", flexDirection: "column" }}>
       {/* Top nav bar */}
       <Box
         component="header"
         sx={{
           position: "sticky", top: 0, zIndex: 100,
-          background: "rgba(10,14,23,0.85)",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(148,163,184,0.08)",
+          bgcolor: "#ffffff",
+          borderBottom: "2px solid #000000",
         }}
       >
         <Container maxWidth="lg">
@@ -60,20 +58,19 @@ export function ShopperWorkspaceShell({ user }: { user: SessionUser }) {
               <Box
                 sx={{
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  width: 32, height: 32, borderRadius: "9px",
-                  background: "linear-gradient(135deg, rgba(20,184,166,0.2), rgba(14,165,233,0.15))",
-                  border: "1px solid rgba(20,184,166,0.25)",
+                  width: 34, height: 34, borderRadius: "6px",
+                  bgcolor: "#000000", color: "#ffffff",
                 }}
               >
-                <StorefrontRoundedIcon sx={{ fontSize: 17, color: "#5eead4" }} />
+                <StorefrontRoundedIcon sx={{ fontSize: 18, color: "#ffffff" }} />
               </Box>
-              <Typography sx={{ fontWeight: 800, fontSize: "0.88rem", color: "#f1f5f9", display: { xs: "none", sm: "block" } }}>
+              <Typography sx={{ fontWeight: 900, fontSize: "0.95rem", color: "#000000", display: { xs: "none", sm: "block" } }}>
                 Shopay
               </Typography>
             </Box>
 
             {/* Tabs */}
-            <Box sx={{ display: "flex", gap: 0.5, flexGrow: 1, justifyContent: "center" }}>
+            <Box sx={{ display: "flex", gap: 1, flexGrow: 1, justifyContent: "center" }}>
               {tabs.map((tab) => {
                 const Icon = tab.icon;
                 const isActive = pathname === tab.path;
@@ -84,16 +81,15 @@ export function ShopperWorkspaceShell({ user }: { user: SessionUser }) {
                     href={tab.path}
                     sx={{
                       display: "flex", alignItems: "center", gap: 0.75,
-                      px: 2, py: 1, borderRadius: "10px",
-                      fontSize: "0.83rem", fontWeight: isActive ? 700 : 500,
-                      color: isActive ? "#5eead4" : "#94a3b8",
-                      background: isActive ? "rgba(20,184,166,0.1)" : "transparent",
-                      border: isActive ? "1px solid rgba(20,184,166,0.2)" : "1px solid transparent",
+                      px: 2, py: 0.75, borderRadius: "6px",
+                      fontSize: "0.85rem", fontWeight: isActive ? 800 : 600,
+                      color: isActive ? "#ffffff" : "#000000",
+                      bgcolor: isActive ? "#000000" : "transparent",
+                      border: "1.5px solid #000000",
                       transition: "all 0.15s ease",
                       textDecoration: "none",
                       "&:hover": {
-                        background: isActive ? "rgba(20,184,166,0.12)" : "rgba(255,255,255,0.04)",
-                        color: isActive ? "#5eead4" : "#f1f5f9",
+                        bgcolor: isActive ? "#222222" : "rgba(0,0,0,0.06)",
                       },
                     }}
                   >
@@ -110,14 +106,14 @@ export function ShopperWorkspaceShell({ user }: { user: SessionUser }) {
                 label={user.name.split(" ")[0]}
                 size="small"
                 sx={{
-                  fontSize: "0.72rem", fontWeight: 700, height: 26,
-                  color: "#5eead4", borderColor: "rgba(20,184,166,0.3)",
-                  backgroundColor: "rgba(20,184,166,0.08)",
+                  fontSize: "0.75rem", fontWeight: 800, height: 28,
+                  color: "#000000", borderColor: "#000000",
+                  backgroundColor: "#ffffff",
                   display: { xs: "none", sm: "flex" },
                 }}
                 variant="outlined"
               />
-              <IconButton size="small" onClick={handleLogout} title="Logout" sx={{ color: "#64748b", "&:hover": { color: "#fca5a5" } }}>
+              <IconButton size="small" onClick={handleLogout} title="Logout" sx={{ color: "#000000", border: "1.5px solid #000000" }}>
                 <LogoutRoundedIcon sx={{ fontSize: 18 }} />
               </IconButton>
             </Box>

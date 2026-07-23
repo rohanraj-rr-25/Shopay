@@ -73,32 +73,24 @@ const statCards = [
     key: "revenue",
     label: "Total Revenue",
     icon: TrendingUpRoundedIcon,
-    iconColor: "#5eead4",
-    cssClass: "stat-card-1",
     format: (v: number) => `Rs. ${v.toFixed(2)}`,
   },
   {
     key: "totalOrders",
     label: "Orders",
     icon: ShoppingBagRoundedIcon,
-    iconColor: "#93bbfd",
-    cssClass: "stat-card-2",
     format: (v: number) => String(v),
   },
   {
     key: "activeExitQrs",
     label: "Active Exit QRs",
     icon: QrCodeRoundedIcon,
-    iconColor: "#fcd34d",
-    cssClass: "stat-card-3",
     format: (v: number) => String(v),
   },
   {
     key: "lowStockItems",
     label: "Low Stock Items",
     icon: WarningAmberRoundedIcon,
-    iconColor: "#fca5a5",
-    cssClass: "stat-card-4",
     format: (v: number) => String(v),
   },
 ];
@@ -155,18 +147,12 @@ export function AdminPanel({ user }: AdminPanelProps) {
       ),
     ])
       .then(([productsData, summaryData]) => {
-        if (!active) {
-          return;
-        }
-
+        if (!active) return;
         setProducts(productsData.products);
         setSummary(summaryData.summary);
       })
       .catch((loadError) => {
-        if (!active) {
-          return;
-        }
-
+        if (!active) return;
         setError(
           loadError instanceof Error
             ? loadError.message
@@ -214,11 +200,8 @@ export function AdminPanel({ user }: AdminPanelProps) {
     }
   };
 
-  // --- Add product logic ---
-
   const updateNewProductField = (field: keyof NewProductForm, value: string) => {
     setNewProduct((current) => ({ ...current, [field]: value }));
-    // Clear the field error when user starts typing
     if (addFieldErrors[field]) {
       setAddFieldErrors((current) => {
         const next = { ...current };
@@ -271,10 +254,7 @@ export function AdminPanel({ user }: AdminPanelProps) {
     setMessage(null);
     setError(null);
 
-    if (!validateNewProduct()) {
-      return;
-    }
-
+    if (!validateNewProduct()) return;
     setAddLoading(true);
 
     try {
@@ -299,17 +279,11 @@ export function AdminPanel({ user }: AdminPanelProps) {
       setShowAddForm(false);
       await loadData();
     } catch (addError) {
-      setError(
-        addError instanceof Error
-          ? addError.message
-          : "We could not add this product right now."
-      );
+      setError(addError instanceof Error ? addError.message : "We could not add this product right now.");
     } finally {
       setAddLoading(false);
     }
   };
-
-  // --- Edit product logic ---
 
   const startEditing = (product: ProductView) => {
     setEditingCode(product.code);
@@ -338,9 +312,6 @@ export function AdminPanel({ user }: AdminPanelProps) {
     if (!Number.isFinite(price) || price <= 0) { setError("Enter a valid price."); return; }
     if (!Number.isFinite(stock) || stock < 0 || !Number.isInteger(stock)) { setError("Enter a valid stock."); return; }
     if (!editForm.category?.trim()) { setError("Category is required."); return; }
-    if (editForm.image?.trim()) {
-      try { new URL(editForm.image.trim()); } catch { setError("Enter a valid image URL or leave empty."); return; }
-    }
 
     try {
       await parseApiResponse(
@@ -365,8 +336,6 @@ export function AdminPanel({ user }: AdminPanelProps) {
       setError(saveError instanceof Error ? saveError.message : "Could not update product.");
     }
   };
-
-  // --- Delete product logic ---
 
   const handleDeleteProduct = async () => {
     if (!deleteTarget) return;
@@ -419,39 +388,11 @@ export function AdminPanel({ user }: AdminPanelProps) {
           <title>Barcode Label – ${barcodePrintTarget.name}</title>
           <style>
             @page { size: 60mm 40mm; margin: 0; }
-            body {
-              font-family: Arial, sans-serif;
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              justify-content: center;
-              width: 60mm;
-              height: 40mm;
-              margin: 0;
-              padding: 2mm;
-              box-sizing: border-box;
-            }
-            .product-name {
-              font-size: 7pt;
-              font-weight: 700;
-              text-align: center;
-              margin-bottom: 1mm;
-              max-width: 56mm;
-              overflow: hidden;
-              text-overflow: ellipsis;
-              white-space: nowrap;
-            }
-            img { max-width: 54mm; display: block; }
-            .price {
-              font-size: 8pt;
-              font-weight: 700;
-              margin-top: 1mm;
-            }
-            .ean {
-              font-size: 5.5pt;
-              color: #555;
-              letter-spacing: 0.5px;
-            }
+            body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 60mm; height: 40mm; margin: 0; padding: 2mm; box-sizing: border-box; }
+            .product-name { font-size: 7pt; font-weight: 700; text-align: center; margin-bottom: 1mm; max-width: 56mm; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            img { max-width: 54mm; display: block; filter: grayscale(100%); }
+            .price { font-size: 8pt; font-weight: 700; margin-top: 1mm; }
+            .ean { font-size: 5.5pt; color: #000; letter-spacing: 0.5px; }
           </style>
         </head>
         <body>
@@ -477,9 +418,11 @@ export function AdminPanel({ user }: AdminPanelProps) {
           return (
             <Grid key={card.key} size={{ xs: 12, sm: 6, lg: 3 }}>
               <Card
-                className={card.cssClass}
                 sx={{
-                  "&:hover": { transform: "translateY(-4px)" },
+                  border: "2px solid #000000",
+                  boxShadow: "4px 4px 0px #000000",
+                  borderRadius: "10px",
+                  bgcolor: "#ffffff",
                 }}
               >
                 <CardContent sx={{ p: 3 }}>
@@ -487,15 +430,15 @@ export function AdminPanel({ user }: AdminPanelProps) {
                     <Box>
                       <Typography
                         variant="body2"
-                        sx={{ color: "text.secondary", mb: 1, fontSize: "0.78rem", fontWeight: 500 }}
+                        sx={{ color: "rgba(0,0,0,0.7)", mb: 1, fontSize: "0.8rem", fontWeight: 700 }}
                       >
                         {card.label}
                       </Typography>
                       <Typography
                         variant="h3"
                         sx={{
-                          fontWeight: 800,
-                          color: "#f1f5f9",
+                          fontWeight: 900,
+                          color: "#000000",
                           lineHeight: 1,
                         }}
                       >
@@ -509,12 +452,12 @@ export function AdminPanel({ user }: AdminPanelProps) {
                         justifyContent: "center",
                         width: 44,
                         height: 44,
-                        borderRadius: "14px",
-                        background: "rgba(255, 255, 255, 0.04)",
-                        border: "1px solid rgba(255, 255, 255, 0.06)",
+                        borderRadius: "8px",
+                        bgcolor: "#000000",
+                        color: "#ffffff",
                       }}
                     >
-                      <Icon sx={{ fontSize: 22, color: card.iconColor }} />
+                      <Icon sx={{ fontSize: 22, color: "#ffffff" }} />
                     </Box>
                   </Box>
                 </CardContent>
@@ -528,7 +471,7 @@ export function AdminPanel({ user }: AdminPanelProps) {
       {error ? <Alert severity="error">{error}</Alert> : null}
 
       {/* Add Product card */}
-      <Card className="animate-fade-in-up" sx={{ animationDelay: "0.2s" }}>
+      <Card className="animate-fade-in-up" sx={{ border: "2px solid #000000", boxShadow: "4px 4px 0px #000000", borderRadius: "10px" }}>
         <CardContent sx={{ p: { xs: 2.5, md: 3.5 } }}>
           <Stack spacing={2.5}>
             {/* Header with toggle button */}
@@ -541,35 +484,28 @@ export function AdminPanel({ user }: AdminPanelProps) {
                     justifyContent: "center",
                     width: 44,
                     height: 44,
-                    borderRadius: "14px",
-                    background: "rgba(52, 211, 153, 0.1)",
-                    border: "1px solid rgba(52, 211, 153, 0.2)",
+                    borderRadius: "8px",
+                    bgcolor: "#000000",
+                    color: "#ffffff",
                   }}
                 >
-                  <AddCircleOutlineRoundedIcon sx={{ fontSize: 22, color: "#6ee7b7" }} />
+                  <AddCircleOutlineRoundedIcon sx={{ fontSize: 22, color: "#ffffff" }} />
                 </Box>
                 <Box>
-                  <Typography variant="h5">Add New Product</Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="h5" sx={{ fontWeight: 900 }}>Add New Product</Typography>
+                  <Typography variant="body2" sx={{ color: "rgba(0,0,0,0.7)", fontWeight: 600 }}>
                     Create a new item for your store inventory.
                   </Typography>
                 </Box>
               </Box>
               <Button
-                variant={showAddForm ? "text" : "contained"}
+                variant={showAddForm ? "outlined" : "contained"}
                 onClick={() => {
                   setShowAddForm(!showAddForm);
-                  if (!showAddForm) {
-                    setAddFieldErrors({});
-                  }
+                  if (!showAddForm) setAddFieldErrors({});
                 }}
                 startIcon={showAddForm ? <CloseRoundedIcon /> : <AddCircleOutlineRoundedIcon />}
-                sx={{
-                  minWidth: 120,
-                  ...(showAddForm && {
-                    color: "text.secondary",
-                  }),
-                }}
+                sx={{ minWidth: 120, borderWidth: 2, "&:hover": { borderWidth: 2 } }}
               >
                 {showAddForm ? "Cancel" : "Add Item"}
               </Button>
@@ -580,13 +516,13 @@ export function AdminPanel({ user }: AdminPanelProps) {
               <Box
                 sx={{
                   p: 3,
-                  borderRadius: "16px",
-                  background: "rgba(52, 211, 153, 0.03)",
-                  border: "1px solid rgba(52, 211, 153, 0.1)",
+                  borderRadius: "8px",
+                  bgcolor: "#ffffff",
+                  border: "2px solid #000000",
                 }}
               >
                 <Stack spacing={2.5}>
-                  {/* Row 1: Name + Code */}
+                  {/* Row 1 */}
                   <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
                     <TextField
                       label="Product Name"
@@ -608,7 +544,7 @@ export function AdminPanel({ user }: AdminPanelProps) {
                     />
                   </Stack>
 
-                  {/* Row 2: Price + Stock + Category */}
+                  {/* Row 2 */}
                   <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
                     <TextField
                       label="Price (Rs.)"
@@ -643,7 +579,7 @@ export function AdminPanel({ user }: AdminPanelProps) {
                     />
                   </Stack>
 
-                  {/* Row 3: Image URL (optional) */}
+                  {/* Row 3 */}
                   <TextField
                     label="Image URL (optional)"
                     placeholder="https://images.unsplash.com/photo-..."
@@ -654,20 +590,12 @@ export function AdminPanel({ user }: AdminPanelProps) {
                     fullWidth
                   />
 
-                  {/* Quick-fill hint */}
-                  <Typography variant="body2" sx={{ color: "text.secondary", opacity: 0.7 }}>
-                    Tip: You can use Unsplash URLs for product images. The SKU code must be unique across all products.
-                  </Typography>
-
                   {/* Submit */}
                   <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1.5 }}>
                     <Button
-                      variant="text"
-                      onClick={() => {
-                        setNewProduct(emptyNewProduct);
-                        setAddFieldErrors({});
-                      }}
-                      sx={{ color: "text.secondary" }}
+                      variant="outlined"
+                      onClick={() => { setNewProduct(emptyNewProduct); setAddFieldErrors({}); }}
+                      sx={{ borderWidth: 2, "&:hover": { borderWidth: 2 } }}
                     >
                       Reset
                     </Button>
@@ -676,12 +604,6 @@ export function AdminPanel({ user }: AdminPanelProps) {
                       onClick={handleAddProduct}
                       disabled={addLoading}
                       startIcon={<AddCircleOutlineRoundedIcon />}
-                      sx={{
-                        background: "linear-gradient(135deg, #34d399 0%, #14b8a6 100%)",
-                        "&:hover": {
-                          background: "linear-gradient(135deg, #10b981 0%, #0d9488 100%)",
-                        },
-                      }}
                     >
                       {addLoading ? "Adding…" : "Add Product"}
                     </Button>
@@ -694,28 +616,23 @@ export function AdminPanel({ user }: AdminPanelProps) {
       </Card>
 
       {/* Inventory card */}
-      <Card className="animate-fade-in-up" sx={{ animationDelay: "0.25s" }}>
+      <Card className="animate-fade-in-up" sx={{ border: "2px solid #000000", boxShadow: "4px 4px 0px #000000", borderRadius: "10px" }}>
         <CardContent sx={{ p: { xs: 2.5, md: 3.5 } }}>
           <Stack spacing={2.5}>
             <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                 <Box
                   sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: 44,
-                    height: 44,
-                    borderRadius: "14px",
-                    background: "rgba(167, 139, 250, 0.1)",
-                    border: "1px solid rgba(167, 139, 250, 0.2)",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    width: 44, height: 44, borderRadius: "8px",
+                    bgcolor: "#000000", color: "#ffffff",
                   }}
                 >
-                  <InventoryRoundedIcon sx={{ fontSize: 22, color: "#c4b5fd" }} />
+                  <InventoryRoundedIcon sx={{ fontSize: 22, color: "#ffffff" }} />
                 </Box>
                 <Box>
-                  <Typography variant="h5">Inventory</Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="h5" sx={{ fontWeight: 900 }}>Inventory</Typography>
+                  <Typography variant="body2" sx={{ color: "rgba(0,0,0,0.7)", fontWeight: 600 }}>
                     Manage stock levels and pricing for all products.
                   </Typography>
                 </Box>
@@ -724,15 +641,15 @@ export function AdminPanel({ user }: AdminPanelProps) {
                 label={`${products.length} product${products.length !== 1 ? "s" : ""}`}
                 size="small"
                 sx={{
-                  background: "rgba(167, 139, 250, 0.1)",
-                  color: "#c4b5fd",
-                  fontWeight: 600,
-                  fontSize: "0.72rem",
+                  bgcolor: "#000000",
+                  color: "#ffffff",
+                  fontWeight: 800,
+                  fontSize: "0.75rem",
                 }}
               />
             </Box>
 
-            <Divider />
+            <Divider sx={{ borderColor: "#000000", borderWidth: 1 }} />
 
             {/* Product rows */}
             {products.length === 0 ? (
@@ -749,23 +666,9 @@ export function AdminPanel({ user }: AdminPanelProps) {
                       key={product.code}
                       sx={{
                         p: 2,
-                        borderRadius: "14px",
-                        transition: "background 0.2s ease",
-                        background: isEditing
-                          ? "rgba(167, 139, 250, 0.04)"
-                          : lowStockCodes.has(product.code)
-                            ? "rgba(248, 113, 113, 0.04)"
-                            : "transparent",
-                        borderBottom: index < products.length - 1
-                          ? "1px solid rgba(148, 163, 184, 0.06)"
-                          : "none",
-                        "&:hover": {
-                          background: isEditing
-                            ? "rgba(167, 139, 250, 0.06)"
-                            : lowStockCodes.has(product.code)
-                              ? "rgba(248, 113, 113, 0.07)"
-                              : "rgba(255, 255, 255, 0.02)",
-                        },
+                        borderRadius: "8px",
+                        bgcolor: "#ffffff",
+                        borderBottom: index < products.length - 1 ? "1.5px solid #000000" : "none",
                       }}
                     >
                       {isEditing ? (
@@ -781,8 +684,8 @@ export function AdminPanel({ user }: AdminPanelProps) {
                           </Stack>
                           <TextField label="Image URL (optional)" value={editForm.image || ""} onChange={(e) => setEditForm((f) => ({ ...f, image: e.target.value }))} size="small" fullWidth />
                           <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1 }}>
-                            <Button variant="text" size="small" onClick={cancelEditing} sx={{ color: "text.secondary" }}>Cancel</Button>
-                            <Button variant="contained" size="small" startIcon={<CheckRoundedIcon sx={{ fontSize: 16 }} />} onClick={() => saveEditedProduct(product)} sx={{ background: "linear-gradient(135deg, #a78bfa 0%, #818cf8 100%)", "&:hover": { background: "linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)" } }}>Save Changes</Button>
+                            <Button variant="outlined" size="small" onClick={cancelEditing} sx={{ borderWidth: 1.5 }}>Cancel</Button>
+                            <Button variant="contained" size="small" startIcon={<CheckRoundedIcon sx={{ fontSize: 16 }} />} onClick={() => saveEditedProduct(product)}>Save Changes</Button>
                           </Box>
                         </Stack>
                       ) : (
@@ -798,76 +701,55 @@ export function AdminPanel({ user }: AdminPanelProps) {
                           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                             <Box>
                               <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                                <Typography sx={{ fontWeight: 700, fontSize: "0.9rem" }}>
+                                <Typography sx={{ fontWeight: 800, fontSize: "0.95rem" }}>
                                   {product.name}
                                 </Typography>
-                                {lowStockCodes.has(product.code) && (
-                                  <Chip
-                                    label="LOW"
-                                    size="small"
-                                    sx={{
-                                      height: 20,
-                                      fontSize: "0.62rem",
-                                      fontWeight: 800,
-                                      letterSpacing: "0.05em",
-                                      backgroundColor: "rgba(248, 113, 113, 0.12)",
-                                      color: "#fca5a5",
-                                      border: "1px solid rgba(248, 113, 113, 0.25)",
-                                    }}
-                                  />
-                                )}
+                                <Chip label={product.category} size="small" sx={{ fontSize: "0.68rem", fontWeight: 800, height: 20, border: "1px solid #000000" }} variant="outlined" />
                               </Box>
-                              <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.75rem" }}>
-                                {product.code} &middot; {product.category}
+                              <Typography variant="body2" sx={{ fontSize: "0.78rem", color: "rgba(0,0,0,0.7)", fontFamily: "monospace", fontWeight: 700 }}>
+                                {product.code}
                               </Typography>
                             </Box>
                           </Box>
 
-                          <Typography sx={{ fontWeight: 600, color: "#5eead4", fontSize: "0.9rem" }}>
+                          {/* Price */}
+                          <Typography sx={{ fontWeight: 900, fontSize: "0.95rem", color: "#000000" }}>
                             Rs. {product.price.toFixed(2)}
                           </Typography>
 
-                          <TextField
-                            type="number"
-                            label="Stock"
-                            value={product.stock}
-                            onChange={(e) => updateStock(product.code, Number(e.target.value))}
-                            slotProps={{ htmlInput: { min: 0 } }}
-                            size="small"
-                          />
-
-                          <Box sx={{ display: "flex", gap: 0.5, alignItems: "center" }}>
-                            <Button
-                              variant="outlined"
+                          {/* Stock control */}
+                          <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+                            <IconButton size="small" onClick={() => updateStock(product.code, Math.max(0, product.stock - 1))}>
+                              <CloseRoundedIcon sx={{ fontSize: 14 }} />
+                            </IconButton>
+                            <TextField
+                              type="number"
                               size="small"
-                              startIcon={<SaveRoundedIcon sx={{ fontSize: 16 }} />}
-                              onClick={() => saveProduct(product)}
-                              sx={{ fontSize: "0.78rem" }}
-                            >
-                              Save
-                            </Button>
-                            <Tooltip title={product.barcode ? "Print barcode label" : "No barcode — re-add product to generate one"}>
-                              <span>
-                                <IconButton
-                                  size="small"
-                                  onClick={() => openBarcodeDialog(product)}
-                                  disabled={!product.barcode}
-                                  sx={{ color: "#5eead4", "&.Mui-disabled": { opacity: 0.3 } }}
-                                >
-                                  <LocalPrintshopRoundedIcon sx={{ fontSize: 18 }} />
-                                </IconButton>
-                              </span>
-                            </Tooltip>
-                            <Tooltip title="Edit all fields">
-                              <IconButton size="small" onClick={() => startEditing(product)} sx={{ color: "#c4b5fd" }}>
-                                <EditRoundedIcon sx={{ fontSize: 18 }} />
-                              </IconButton>
-                            </Tooltip>
-                            <Tooltip title="Delete product">
-                              <IconButton size="small" onClick={() => setDeleteTarget(product)} sx={{ color: "#fca5a5" }}>
-                                <DeleteRoundedIcon sx={{ fontSize: 18 }} />
-                              </IconButton>
-                            </Tooltip>
+                              value={product.stock}
+                              onChange={(e) => updateStock(product.code, Number(e.target.value))}
+                              slotProps={{ htmlInput: { min: 0, style: { width: 44, textAlign: "center", padding: "4px 2px", fontWeight: 800 } } }}
+                            />
+                            {lowStockCodes.has(product.code) && (
+                              <Tooltip title="Low stock alert (< 10 units)">
+                                <WarningAmberRoundedIcon sx={{ fontSize: 18, color: "#000000" }} />
+                              </Tooltip>
+                            )}
+                          </Box>
+
+                          {/* Action icons */}
+                          <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+                            <IconButton size="small" title="Save stock" onClick={() => saveProduct(product)}>
+                              <SaveRoundedIcon sx={{ fontSize: 18 }} />
+                            </IconButton>
+                            <IconButton size="small" title="Print Barcode Label" onClick={() => openBarcodeDialog(product)}>
+                              <BarcodeIcon sx={{ fontSize: 18 }} />
+                            </IconButton>
+                            <IconButton size="small" title="Edit product" onClick={() => startEditing(product)}>
+                              <EditRoundedIcon sx={{ fontSize: 18 }} />
+                            </IconButton>
+                            <IconButton size="small" title="Delete product" onClick={() => setDeleteTarget(product)}>
+                              <DeleteRoundedIcon sx={{ fontSize: 18 }} />
+                            </IconButton>
                           </Box>
                         </Box>
                       )}
@@ -879,133 +761,46 @@ export function AdminPanel({ user }: AdminPanelProps) {
           </Stack>
         </CardContent>
       </Card>
+
       {/* Delete confirmation dialog */}
-      <Dialog
-        open={Boolean(deleteTarget)}
-        onClose={() => setDeleteTarget(null)}
-        slotProps={{ paper: { sx: { background: "#1e293b", borderRadius: "16px", border: "1px solid rgba(148,163,184,0.1)" } } }}
-      >
-        <DialogTitle sx={{ color: "#f1f5f9" }}>Delete Product</DialogTitle>
+      <Dialog open={Boolean(deleteTarget)} onClose={() => setDeleteTarget(null)}>
+        <DialogTitle sx={{ fontWeight: 900 }}>Delete Product?</DialogTitle>
         <DialogContent>
-          <DialogContentText sx={{ color: "#94a3b8" }}>
-            Are you sure you want to delete <strong style={{ color: "#fca5a5" }}>{deleteTarget?.name}</strong> ({deleteTarget?.code})? This action cannot be undone.
+          <DialogContentText sx={{ color: "#000000", fontWeight: 600 }}>
+            Are you sure you want to delete <strong>{deleteTarget?.name}</strong> ({deleteTarget?.code})? This action cannot be undone.
           </DialogContentText>
         </DialogContent>
-        <DialogActions sx={{ p: 2.5 }}>
-          <Button onClick={() => setDeleteTarget(null)} sx={{ color: "text.secondary" }}>Cancel</Button>
-          <Button
-            onClick={handleDeleteProduct}
-            disabled={deleteLoading}
-            variant="contained"
-            sx={{ background: "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)", "&:hover": { background: "linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)" } }}
-          >
+        <DialogActions sx={{ p: 2 }}>
+          <Button variant="outlined" onClick={() => setDeleteTarget(null)}>Cancel</Button>
+          <Button variant="contained" onClick={handleDeleteProduct} disabled={deleteLoading}>
             {deleteLoading ? "Deleting…" : "Delete"}
           </Button>
         </DialogActions>
       </Dialog>
 
-      {/* Barcode label preview dialog */}
-      <Dialog
-        open={Boolean(barcodePrintTarget)}
-        onClose={() => {
-          setBarcodePrintTarget(null);
-          setBarcodeImgSrc(null);
-        }}
-        maxWidth="xs"
-        fullWidth
-        slotProps={{ paper: { sx: { background: "#1e293b", borderRadius: "20px", border: "1px solid rgba(94,234,212,0.15)", overflow: "visible" } } }}
-      >
-        <DialogTitle sx={{ color: "#f1f5f9", display: "flex", alignItems: "center", gap: 1 }}>
-          <BarcodeIcon sx={{ color: "#5eead4", fontSize: 22 }} />
-          Barcode Label
-        </DialogTitle>
+      {/* Barcode label print dialog */}
+      <Dialog open={Boolean(barcodePrintTarget)} onClose={() => setBarcodePrintTarget(null)} maxWidth="xs" fullWidth>
+        <DialogTitle sx={{ fontWeight: 900 }}>Barcode Label</DialogTitle>
         <DialogContent>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 2,
-              py: 2,
-            }}
-          >
-            {/* Label preview card */}
-            <Box
-              sx={{
-                background: "#fff",
-                borderRadius: "12px",
-                p: 2.5,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 0.5,
-                width: "100%",
-                maxWidth: 280,
-                boxShadow: "0 4px 24px rgba(0,0,0,0.3)",
-              }}
-            >
-              <Typography
-                sx={{
-                  fontFamily: "Arial, sans-serif",
-                  fontWeight: 700,
-                  fontSize: "0.85rem",
-                  color: "#111",
-                  textAlign: "center",
-                  mb: 0.5,
-                }}
-              >
-                {barcodePrintTarget?.name}
-              </Typography>
-
-              {barcodeImgLoading ? (
-                <Box sx={{ py: 3, color: "#64748b", fontSize: "0.8rem" }}>Generating barcode…</Box>
-              ) : barcodeImgSrc ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={barcodeImgSrc}
-                  alt={`EAN-13 barcode for ${barcodePrintTarget?.name}`}
-                  style={{ maxWidth: "100%", display: "block" }}
-                />
-              ) : (
-                <Box sx={{ py: 3, color: "#ef4444", fontSize: "0.8rem" }}>No barcode available.</Box>
-              )}
-
-              <Typography sx={{ fontFamily: "Arial, sans-serif", fontWeight: 700, fontSize: "0.95rem", color: "#111" }}>
-                Rs. {barcodePrintTarget?.price.toFixed(2)}
-              </Typography>
-              <Typography sx={{ fontFamily: "monospace", fontSize: "0.65rem", color: "#555", letterSpacing: "0.5px" }}>
-                {barcodePrintTarget?.barcode}
-              </Typography>
-            </Box>
-
-            <Typography variant="body2" sx={{ color: "#64748b", textAlign: "center", fontSize: "0.75rem" }}>
-              Print this label and stick it on the shelf. Shoppers scan it to add items to their cart.
-            </Typography>
-          </Box>
+          <Stack spacing={2} sx={{ alignItems: "center", py: 1 }}>
+            <Typography variant="h6" sx={{ fontWeight: 900 }}>{barcodePrintTarget?.name}</Typography>
+            <Typography variant="body2" sx={{ fontFamily: "monospace", fontWeight: 700 }}>{barcodePrintTarget?.code}</Typography>
+            {barcodeImgLoading ? (
+              <Typography variant="body2">Generating barcode label…</Typography>
+            ) : barcodeImgSrc ? (
+              <Box sx={{ p: 2, bgcolor: "#ffffff", border: "2px solid #000000", borderRadius: "8px" }}>
+                {/* eslint-disable-next-html-next-image */}
+                <img src={barcodeImgSrc} alt="Barcode Label" style={{ maxWidth: "100%", display: "block" }} />
+              </Box>
+            ) : (
+              <Alert severity="warning">No barcode available for this product.</Alert>
+            )}
+            <Typography variant="body2" sx={{ fontWeight: 800 }}>Rs. {barcodePrintTarget?.price.toFixed(2)}</Typography>
+          </Stack>
         </DialogContent>
-        <DialogActions sx={{ p: 2.5, gap: 1 }}>
-          <Button
-            onClick={() => {
-              setBarcodePrintTarget(null);
-              setBarcodeImgSrc(null);
-            }}
-            sx={{ color: "text.secondary" }}
-          >
-            Close
-          </Button>
-          <Button
-            variant="contained"
-            disabled={!barcodeImgSrc}
-            startIcon={<LocalPrintshopRoundedIcon />}
-            onClick={handlePrintLabel}
-            sx={{
-              background: "linear-gradient(135deg, #5eead4 0%, #14b8a6 100%)",
-              color: "#0f172a",
-              fontWeight: 700,
-              "&:hover": { background: "linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%)" },
-              "&.Mui-disabled": { opacity: 0.4 },
-            }}
-          >
+        <DialogActions sx={{ p: 2 }}>
+          <Button variant="outlined" onClick={() => setBarcodePrintTarget(null)}>Close</Button>
+          <Button variant="contained" startIcon={<LocalPrintshopRoundedIcon />} onClick={handlePrintLabel} disabled={!barcodeImgSrc}>
             Print Label
           </Button>
         </DialogActions>

@@ -220,8 +220,10 @@ export function LoginForm({
     <Card
       className="animate-fade-in-up"
       sx={{
-        background: "rgba(17, 24, 39, 0.5)",
-        backdropFilter: "blur(24px)",
+        bgcolor: "#ffffff",
+        border: "2px solid #000000",
+        boxShadow: "6px 6px 0px #000000",
+        borderRadius: "12px",
       }}
     >
       <CardContent sx={{ p: { xs: 3, md: 4 } }}>
@@ -234,28 +236,29 @@ export function LoginForm({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  width: 40,
-                  height: 40,
-                  borderRadius: "12px",
-                  background: "rgba(20, 184, 166, 0.1)",
-                  border: "1px solid rgba(20, 184, 166, 0.2)",
+                  width: 42,
+                  height: 42,
+                  borderRadius: "8px",
+                  bgcolor: "#000000",
+                  color: "#ffffff",
                 }}
               >
-                <KeyRoundedIcon sx={{ fontSize: 20, color: "#5eead4" }} />
+                <KeyRoundedIcon sx={{ fontSize: 22, color: "#ffffff" }} />
               </Box>
-              <Typography variant="h4">
+              <Typography variant="h4" sx={{ fontWeight: 900, color: "#000000" }}>
                 {title}
               </Typography>
             </Box>
-            <Typography color="text.secondary" sx={{ mb: 1 }}>{subtitle}</Typography>
+            <Typography sx={{ color: "rgba(0, 0, 0, 0.75)", mb: 1 }}>{subtitle}</Typography>
             <Chip
               label={`Available: ${roleLabel}`}
               size="small"
-              variant="outlined"
               sx={{
-                fontSize: "0.7rem",
-                color: "text.secondary",
-                borderColor: "rgba(148, 163, 184, 0.15)",
+                fontSize: "0.75rem",
+                fontWeight: 700,
+                color: "#000000",
+                bgcolor: "#ffffff",
+                border: "1.5px solid #000000",
               }}
             />
           </Box>
@@ -266,15 +269,16 @@ export function LoginForm({
             alternativeLabel
             sx={{
               "& .MuiStepLabel-label": {
-                color: "text.secondary",
-                fontSize: "0.8rem",
-                "&.Mui-active": { color: "#5eead4" },
-                "&.Mui-completed": { color: "#34d399" },
+                color: "rgba(0, 0, 0, 0.7)",
+                fontSize: "0.85rem",
+                fontWeight: 600,
+                "&.Mui-active": { color: "#000000", fontWeight: 800 },
+                "&.Mui-completed": { color: "#000000", fontWeight: 800 },
               },
               "& .MuiStepIcon-root": {
-                color: "rgba(148, 163, 184, 0.2)",
-                "&.Mui-active": { color: "#14b8a6" },
-                "&.Mui-completed": { color: "#34d399" },
+                color: "rgba(0, 0, 0, 0.2)",
+                "&.Mui-active": { color: "#000000" },
+                "&.Mui-completed": { color: "#000000" },
               },
             }}
           >
@@ -349,14 +353,6 @@ export function LoginForm({
                 startIcon={<GoogleIcon />}
                 onClick={signInWithGoogle}
                 disabled={!googleEnabled}
-                sx={{
-                  borderColor: "rgba(148, 163, 184, 0.2)",
-                  color: "text.secondary",
-                  "&:hover": {
-                    borderColor: "rgba(148, 163, 184, 0.4)",
-                    backgroundColor: "rgba(148, 163, 184, 0.05)",
-                  },
-                }}
               >
                 Google Auth
               </Button>
@@ -410,7 +406,7 @@ export function LoginForm({
                   setMessage(null);
                   setError(null);
                 }}
-                sx={{ mt: 1.5, color: "text.secondary", fontSize: "0.78rem" }}
+                sx={{ mt: 1.5, color: "#000000", fontSize: "0.78rem", fontWeight: 700 }}
               >
                 ← Change details or re-send OTP
               </Button>
@@ -424,7 +420,10 @@ export function LoginForm({
               severity="info"
               sx={{
                 fontFamily: "monospace",
-                "& .MuiAlert-message": { fontWeight: 700 },
+                border: "2px solid #000000",
+                bgcolor: "#ffffff",
+                color: "#000000",
+                "& .MuiAlert-message": { fontWeight: 800 },
               }}
             >
               Dev OTP: {devOtp}

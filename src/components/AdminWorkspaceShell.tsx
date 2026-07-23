@@ -67,21 +67,20 @@ export function AdminWorkspaceShell({ user }: AdminWorkspaceShellProps) {
           <Box
             sx={{
               display: "flex", alignItems: "center", justifyContent: "center",
-              width: 36, height: 36, borderRadius: "10px",
-              background: "linear-gradient(135deg, rgba(20,184,166,0.2), rgba(14,165,233,0.15))",
-              border: "1px solid rgba(20,184,166,0.25)",
+              width: 36, height: 36, borderRadius: "6px",
+              bgcolor: "#000000", color: "#ffffff",
             }}
           >
-            <StorefrontRoundedIcon sx={{ fontSize: 20, color: "#5eead4" }} />
+            <StorefrontRoundedIcon sx={{ fontSize: 20, color: "#ffffff" }} />
           </Box>
           <Box>
-            <Typography sx={{ fontWeight: 800, fontSize: "0.95rem", color: "#f1f5f9", lineHeight: 1.2 }}>Shopay Admin</Typography>
-            <Typography sx={{ fontSize: "0.7rem", color: "#64748b", lineHeight: 1 }}>Management Console</Typography>
+            <Typography sx={{ fontWeight: 900, fontSize: "0.95rem", color: "#000000", lineHeight: 1.2 }}>Shopay Admin</Typography>
+            <Typography sx={{ fontSize: "0.7rem", color: "rgba(0,0,0,0.6)", fontWeight: 600, lineHeight: 1 }}>Console</Typography>
           </Box>
         </Box>
       </Box>
 
-      <Divider sx={{ mx: 2, mb: 1 }} />
+      <Divider sx={{ mx: 2, mb: 1, borderColor: "#000000", borderWidth: 1 }} />
 
       {/* Nav items */}
       <List sx={{ px: 1.5, flexGrow: 1 }}>
@@ -95,26 +94,22 @@ export function AdminWorkspaceShell({ user }: AdminWorkspaceShellProps) {
               href={item.path}
               onClick={() => setMobileOpen(false)}
               sx={{
-                borderRadius: "12px",
-                mb: 0.5,
+                borderRadius: "6px",
+                mb: 0.75,
                 px: 1.75,
                 py: 1.25,
                 transition: "all 0.15s ease",
-                background: isActive
-                  ? "linear-gradient(135deg, rgba(20,184,166,0.15), rgba(14,165,233,0.1))"
-                  : "transparent",
-                border: isActive
-                  ? "1px solid rgba(20,184,166,0.2)"
-                  : "1px solid transparent",
+                bgcolor: isActive ? "#000000" : "transparent",
+                color: isActive ? "#ffffff" : "#000000",
+                border: "1.5px solid #000000",
                 "&:hover": {
-                  background: isActive
-                    ? "linear-gradient(135deg, rgba(20,184,166,0.2), rgba(14,165,233,0.12))"
-                    : "rgba(255,255,255,0.04)",
+                  bgcolor: isActive ? "#222222" : "rgba(0,0,0,0.06)",
+                  color: isActive ? "#ffffff" : "#000000",
                 },
               }}
             >
               <ListItemIcon sx={{ minWidth: 36 }}>
-                <Icon sx={{ fontSize: 20, color: isActive ? "#5eead4" : "#64748b", transition: "color 0.15s" }} />
+                <Icon sx={{ fontSize: 20, color: isActive ? "#ffffff" : "#000000" }} />
               </ListItemIcon>
               <ListItemText
                 primary={item.label}
@@ -122,55 +117,45 @@ export function AdminWorkspaceShell({ user }: AdminWorkspaceShellProps) {
                   primary: {
                     sx: {
                       fontSize: "0.88rem",
-                      fontWeight: isActive ? 700 : 500,
-                      color: isActive ? "#f1f5f9" : "#94a3b8",
-                      transition: "color 0.15s",
+                      fontWeight: isActive ? 800 : 600,
+                      color: isActive ? "#ffffff" : "#000000",
                     },
                   },
                 }}
               />
-              {isActive && (
-                <Box
-                  sx={{
-                    width: 6, height: 6, borderRadius: "50%",
-                    background: "linear-gradient(135deg, #14b8a6, #0ea5e9)",
-                    boxShadow: "0 0 8px rgba(20,184,166,0.5)",
-                  }}
-                />
-              )}
             </ListItemButton>
           );
         })}
       </List>
 
-      <Divider sx={{ mx: 2, mb: 2 }} />
+      <Divider sx={{ mx: 2, mb: 2, borderColor: "#000000", borderWidth: 1 }} />
 
       {/* User section */}
       <Box sx={{ px: 2 }}>
         <Box
           sx={{
-            p: 2, borderRadius: "14px",
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(148,163,184,0.08)",
+            p: 2, borderRadius: "8px",
+            bgcolor: "#ffffff",
+            border: "1.5px solid #000000",
             mb: 1.5,
           }}
         >
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.5 }}>
             <Box
               sx={{
-                width: 32, height: 32, borderRadius: "50%",
-                background: "linear-gradient(135deg, #14b8a6, #a78bfa)",
+                width: 32, height: 32, borderRadius: "4px",
+                bgcolor: "#000000", color: "#ffffff",
                 display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: "0.85rem", fontWeight: 800, color: "#fff", flexShrink: 0,
+                fontSize: "0.85rem", fontWeight: 900, flexShrink: 0,
               }}
             >
               {user.name[0]?.toUpperCase()}
             </Box>
             <Box sx={{ overflow: "hidden" }}>
-              <Typography sx={{ fontSize: "0.82rem", fontWeight: 700, color: "#f1f5f9", lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              <Typography sx={{ fontSize: "0.85rem", fontWeight: 800, color: "#000000", lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {user.name}
               </Typography>
-              <Typography sx={{ fontSize: "0.68rem", color: "#64748b", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              <Typography sx={{ fontSize: "0.7rem", color: "rgba(0,0,0,0.6)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: 600 }}>
                 {user.email}
               </Typography>
             </Box>
@@ -179,10 +164,11 @@ export function AdminWorkspaceShell({ user }: AdminWorkspaceShellProps) {
             label="ADMIN"
             size="small"
             sx={{
-              fontSize: "0.65rem", fontWeight: 800, height: 18,
-              color: "#c4b5fd", borderColor: "rgba(167,139,250,0.35)",
-              backgroundColor: "rgba(167,139,250,0.1)",
+              fontSize: "0.68rem", fontWeight: 900, height: 20,
+              color: "#000000", borderColor: "#000000",
+              backgroundColor: "#ffffff",
               letterSpacing: "0.06em",
+              border: "1.5px solid #000000",
             }}
             variant="outlined"
           />
@@ -191,10 +177,9 @@ export function AdminWorkspaceShell({ user }: AdminWorkspaceShellProps) {
         <ListItemButton
           onClick={handleLogout}
           sx={{
-            borderRadius: "12px", px: 1.75, py: 1,
-            color: "#94a3b8",
-            "&:hover": { background: "rgba(248,113,113,0.08)", color: "#fca5a5" },
-            transition: "all 0.15s",
+            borderRadius: "6px", px: 1.75, py: 1,
+            color: "#000000", border: "1.5px solid #000000",
+            "&:hover": { bgcolor: "#000000", color: "#ffffff" },
           }}
         >
           <ListItemIcon sx={{ minWidth: 32 }}>
@@ -202,7 +187,7 @@ export function AdminWorkspaceShell({ user }: AdminWorkspaceShellProps) {
           </ListItemIcon>
           <ListItemText
             primary="Logout"
-            slotProps={{ primary: { sx: { fontSize: "0.85rem", fontWeight: 600 } } }}
+            slotProps={{ primary: { sx: { fontSize: "0.85rem", fontWeight: 700 } } }}
           />
         </ListItemButton>
       </Box>
@@ -210,7 +195,7 @@ export function AdminWorkspaceShell({ user }: AdminWorkspaceShellProps) {
   );
 
   return (
-    <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "background.default" }}>
+    <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "#ffffff", color: "#000000" }}>
       {/* Desktop permanent sidebar */}
       {!isMobile && (
         <Box
@@ -223,9 +208,8 @@ export function AdminWorkspaceShell({ user }: AdminWorkspaceShellProps) {
             left: 0,
             bottom: 0,
             zIndex: 100,
-            background: "rgba(10,14,23,0.95)",
-            backdropFilter: "blur(20px)",
-            borderRight: "1px solid rgba(148,163,184,0.08)",
+            bgcolor: "#ffffff",
+            borderRight: "2px solid #000000",
           }}
         >
           {sidebarContent}
@@ -243,9 +227,8 @@ export function AdminWorkspaceShell({ user }: AdminWorkspaceShellProps) {
             paper: {
               sx: {
                 width: SIDEBAR_WIDTH,
-                background: "rgba(10,14,23,0.98)",
-                backdropFilter: "blur(20px)",
-                borderRight: "1px solid rgba(148,163,184,0.08)",
+                bgcolor: "#ffffff",
+                borderRight: "2px solid #000000",
               },
             },
           }}
@@ -272,17 +255,16 @@ export function AdminWorkspaceShell({ user }: AdminWorkspaceShellProps) {
               position: "sticky", top: 0, zIndex: 99,
               display: "flex", alignItems: "center", gap: 1.5,
               px: 2, py: 1.5,
-              background: "rgba(10,14,23,0.9)",
-              backdropFilter: "blur(20px)",
-              borderBottom: "1px solid rgba(148,163,184,0.08)",
+              bgcolor: "#ffffff",
+              borderBottom: "2px solid #000000",
             }}
           >
-            <IconButton size="small" onClick={() => setMobileOpen(true)} sx={{ color: "#94a3b8" }}>
+            <IconButton size="small" onClick={() => setMobileOpen(true)} sx={{ color: "#000000" }}>
               <MenuRoundedIcon />
             </IconButton>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-              <StorefrontRoundedIcon sx={{ fontSize: 18, color: "#5eead4" }} />
-              <Typography sx={{ fontWeight: 700, fontSize: "0.9rem" }}>Shopay Admin</Typography>
+              <StorefrontRoundedIcon sx={{ fontSize: 18, color: "#000000" }} />
+              <Typography sx={{ fontWeight: 800, fontSize: "0.9rem" }}>Shopay Admin</Typography>
             </Box>
           </Box>
         )}

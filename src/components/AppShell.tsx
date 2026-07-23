@@ -32,8 +32,8 @@ export function AppShell({
   onLogout,
   children,
   showAdminLink = true,
-  title = "Self Checkout Hub",
-  subtitle = "Shopper, guard, and admin workflows in one place",
+  title = "Shopay",
+  subtitle = "Self Checkout Hub",
 }: AppShellProps) {
   const router = useRouter();
 
@@ -48,63 +48,49 @@ export function AppShell({
     }
   };
 
-  const roleColors: Record<string, string> = {
-    admin: "#a78bfa",
-    guard: "#60a5fa",
-    shopper: "#5eead4",
+  const roleChipStyle: Record<string, { bg: string; color: string }> = {
+    admin: { bg: "#ede7f6", color: "#4a148c" },
+    guard: { bg: "#e3f2fd", color: "#0d47a1" },
+    shopper: { bg: "#e8f5e9", color: "#1b5e20" },
   };
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
-      <AppBar
-        position="sticky"
-        elevation={0}
-        sx={{
-          background: "rgba(10, 14, 23, 0.75)",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(148, 163, 184, 0.08)",
-        }}
-      >
-        <Toolbar sx={{ gap: 1.5 }}>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f3f2ef" }}>
+      <AppBar position="sticky" elevation={0}>
+        <Toolbar sx={{ gap: 1.5, minHeight: "52px !important", px: { xs: 2, md: 3 } }}>
           {/* Brand */}
-          <Box
-            sx={{
-              display: "flex",
-              gap: 1.5,
-              alignItems: "center",
-              flexGrow: 1,
-            }}
-          >
+          <Box sx={{ display: "flex", gap: 1, alignItems: "center", flexGrow: 1 }}>
             <Box
               sx={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                width: 36,
-                height: 36,
-                borderRadius: "10px",
-                background: "linear-gradient(135deg, rgba(20, 184, 166, 0.15), rgba(14, 165, 233, 0.1))",
-                border: "1px solid rgba(20, 184, 166, 0.2)",
+                width: 34,
+                height: 34,
+                borderRadius: "6px",
+                backgroundColor: "#0a66c2",
               }}
             >
-              <StorefrontRoundedIcon sx={{ fontSize: 20, color: "#5eead4" }} />
+              <StorefrontRoundedIcon sx={{ fontSize: 19, color: "#ffffff" }} />
             </Box>
             <Box>
               <Typography
-                variant="body1"
                 sx={{
                   fontWeight: 700,
-                  color: "#f1f5f9",
+                  color: "rgba(0,0,0,0.9)",
                   lineHeight: 1.2,
-                  fontSize: "0.95rem",
+                  fontSize: "1rem",
                 }}
               >
                 {title}
               </Typography>
               <Typography
-                variant="caption"
-                sx={{ color: "text.secondary", lineHeight: 1.2, display: { xs: "none", sm: "block" } }}
+                sx={{
+                  color: "rgba(0,0,0,0.5)",
+                  lineHeight: 1.1,
+                  fontSize: "0.7rem",
+                  display: { xs: "none", sm: "block" },
+                }}
               >
                 {subtitle}
               </Typography>
@@ -119,17 +105,21 @@ export function AppShell({
                 size="small"
                 sx={{
                   fontWeight: 700,
-                  fontSize: "0.68rem",
+                  fontSize: "0.65rem",
                   letterSpacing: "0.05em",
-                  color: roleColors[user.role] ?? "#5eead4",
-                  borderColor: roleColors[user.role] ?? "#5eead4",
-                  backgroundColor: `${roleColors[user.role] ?? "#5eead4"}15`,
+                  backgroundColor: roleChipStyle[user.role]?.bg ?? "#e3f2fd",
+                  color: roleChipStyle[user.role]?.color ?? "#0d47a1",
+                  border: "none",
+                  height: 22,
                 }}
-                variant="outlined"
               />
               <Typography
-                variant="body2"
-                sx={{ color: "text.secondary", display: { xs: "none", sm: "block" } }}
+                sx={{
+                  color: "rgba(0,0,0,0.7)",
+                  fontSize: "0.875rem",
+                  fontWeight: 500,
+                  display: { xs: "none", sm: "block" },
+                }}
               >
                 {user.name}
               </Typography>
@@ -139,7 +129,7 @@ export function AppShell({
                   href="/admin/login"
                   variant="text"
                   size="small"
-                  sx={{ color: "text.secondary" }}
+                  sx={{ color: "rgba(0,0,0,0.6)", borderRadius: 2, fontSize: "0.83rem", fontWeight: 500 }}
                 >
                   Admin
                 </Button>
@@ -149,9 +139,9 @@ export function AppShell({
                 size="small"
                 onClick={handleLogout}
                 startIcon={<LogoutRoundedIcon sx={{ fontSize: 16 }} />}
-                sx={{ color: "text.secondary" }}
+                sx={{ color: "rgba(0,0,0,0.6)", borderRadius: 2, fontSize: "0.83rem", fontWeight: 500 }}
               >
-                Logout
+                Sign out
               </Button>
             </Box>
           ) : showAdminLink ? (
@@ -160,7 +150,7 @@ export function AppShell({
               href="/admin/login"
               variant="text"
               size="small"
-              sx={{ color: "text.secondary" }}
+              sx={{ color: "rgba(0,0,0,0.6)", borderRadius: 2, fontSize: "0.83rem", fontWeight: 500 }}
             >
               Admin Login
             </Button>
@@ -168,7 +158,7 @@ export function AppShell({
         </Toolbar>
       </AppBar>
 
-      <Container maxWidth="xl" sx={{ py: 4 }}>
+      <Container maxWidth="xl" sx={{ py: 3 }}>
         {children}
       </Container>
     </Box>

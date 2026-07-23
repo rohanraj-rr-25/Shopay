@@ -1,7 +1,7 @@
 import GoogleProvider from "next-auth/providers/google";
 import NextAuth, { type NextAuthOptions } from "next-auth";
 
-export const googleAuthEnabled =
+export const googleAuthEnabled = 
   process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET;
 
 export const authOptions: NextAuthOptions = {
